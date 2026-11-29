@@ -1,0 +1,3 @@
+// ValtCommand 1.0.0 tutorial example
+CALL println value<bool>:False && (1 / 0 > 1) END
+CALL println value<bool>:True || (1 / 0 > 1) END

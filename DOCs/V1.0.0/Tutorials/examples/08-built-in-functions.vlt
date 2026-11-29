@@ -1,0 +1,4 @@
+// ValtCommand 1.0.0 tutorial example
+SET magnitude<int> = CALL abs x<int>:-8 END
+SET message<str> = CALL format text<str>:"Magnitude: {value}" value<int>:GET magnitude END
+CALL println value<str>:GET message END
