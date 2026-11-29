@@ -1,0 +1,5 @@
+// ValtCommand 1.0.0 tutorial project A
+SET first<int> = 12
+SET second<int> = 8
+SET total<int> = GET first + GET second
+CALL println value<str>:CALL format text<str>:"Combined score: {score}" score<int>:GET total END END
