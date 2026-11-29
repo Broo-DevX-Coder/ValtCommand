@@ -1,0 +1,6 @@
+// ValtCommand 1.0.0 tutorial example
+FUNCTION double(value<int>)->int
+    RETURN GET value * 2
+END
+SET answer<int> = CALL double value<int>:21 END
+CALL println value<int>:GET answer END

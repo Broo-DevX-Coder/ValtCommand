@@ -1,0 +1,5 @@
+// ValtCommand 1.0.0 tutorial example
+SET score<int> = 7
+CALL println value<int>:GET score END
+SET score = GET score + 1
+CALL println value<int>:GET score END

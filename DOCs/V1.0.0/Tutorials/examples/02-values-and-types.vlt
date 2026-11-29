@@ -1,0 +1,5 @@
+// ValtCommand 1.0.0 tutorial example
+CALL println value<int>:42 END
+CALL println value<float>:3.5 END
+CALL println value<str>:"hello" END
+CALL println value<bool>:True END

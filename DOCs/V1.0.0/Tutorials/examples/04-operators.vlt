@@ -1,0 +1,7 @@
+// ValtCommand 1.0.0 tutorial example
+SET total<float> = 2 + 3 * 4
+SET power<float> = 2 ** 3 ** 2
+SET remainder<float> = 7 % 2
+CALL println value<float>:GET total END
+CALL println value<float>:GET power END
+CALL println value<float>:GET remainder END

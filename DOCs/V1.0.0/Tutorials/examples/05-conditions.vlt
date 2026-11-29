@@ -1,0 +1,7 @@
+// ValtCommand 1.0.0 tutorial example
+SET temperature<int> = 30
+IF GET temperature > 25 THEN
+    CALL println value<str>:"warm" END
+ELSE THEN
+    CALL println value<str>:"cool" END
+END
