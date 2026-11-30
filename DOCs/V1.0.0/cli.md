@@ -149,7 +149,7 @@ When the script fails (a parse error or a runtime error), the CLI prints to **st
 
 1. an empty line,
 2. the formatted error from `Errors::formatter` (type, message, separator line, numbered source line),
-3. the line `File: "<absolute path>"` followed by an empty line, only if the error belongs to a file.
+3. the line `File: <absolute path>` followed by an empty line, only if the error belongs to a file.
 
 Example:
 
@@ -158,12 +158,12 @@ TypeError: expected 'int', got 'str'
 ------------------------------------------
 1-|  SET i<int> = "55"
 
-File: "/path/to/project/tests/n.vlt"
+File: /path/to/project/tests/n.vlt
 ```
 
 Details:
 - The source line shown is read again from the file named in the error. If that file cannot be read, the source part is empty.
-- The file path is the absolute, normalized path and is printed with quotes.
+- The file path is the absolute, normalized path and is printed without quotes.
 - For `--eval`, the shown source is the eval text, no `File:` line is printed, and no empty line follows the error.
 - The error can belong to a different file than the main file, and the file shown is always the one where the error happened.
 - The exit code is `2`.

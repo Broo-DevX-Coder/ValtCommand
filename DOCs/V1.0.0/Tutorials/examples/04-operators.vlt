@@ -1,0 +1,11 @@
+SET quotient<float> = 7 / 2
+SET whole<float> = 7 %% 2
+SET remainder<float> = 7 % 2
+SET power<int> = 2 ** 3 ** 2
+SET negative<int> = -2 ** 2
+CALL println value<float>:GET quotient END
+CALL println value<float>:GET whole END
+CALL println value<float>:GET remainder END
+CALL println value<int>:GET power END
+CALL println value<int>:GET negative END
+CALL println value<bool>:(GET whole == 3) && !(GET remainder == 0) END

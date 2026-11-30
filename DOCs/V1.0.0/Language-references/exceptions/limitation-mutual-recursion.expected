@@ -8,5 +8,5 @@ NameError: 'second' is not defined
 ------------------------------------------
 Unknown function
 
-File: "<exemples_path>/limitation-mutual-recursion.vlt"
+File: <exemples_path>/limitation-mutual-recursion.vlt
 

@@ -88,7 +88,7 @@ runtime.add_break_points({12});
 
 `check_break_point(line, scope, FilePath)` performs a direct check. Normally `Debugger::emit()` performs checks automatically, passing the event's line, scope pointer, and file path.
 
-A matched permanent breakpoint remains registered for later visits to that line. A breakpoint with a non-empty path only matches the same path string supplied by the event; the debugger does not normalize or canonicalize paths.
+A matched permanent breakpoint remains registered for later visits to that line. A breakpoint with a non-empty path matches the same file after both paths are converted to absolute paths and lexically normalized. Relative and absolute spellings can therefore match when they identify the same file. An empty path matches events from any file.
 
 ### Pause and resume
 

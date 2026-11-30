@@ -7,5 +7,5 @@ SyntaxError: unexpected token '(end of code!)'
 ------------------------------------------
 Expected `END` to close the WHILE loop.
 
-File: "<exemples_path>/loops-missing-end.vlt"
+File: <exemples_path>/loops-missing-end.vlt
 

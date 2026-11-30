@@ -4,5 +4,5 @@ SyntaxError: unexpected token 'IF'
 ------------------------------------------
 2-|  SET IF<int> = 1
 
-File: "<exemples_path>/variables-keyword-name.vlt"
+File: <exemples_path>/variables-keyword-name.vlt
 

@@ -4,5 +4,5 @@ OverflowError: integer operation result is out of range
 ------------------------------------------
 2-|  CALL println value<float>:1 %% 0.00000000000000000001 END
 
-File: "<exemples_path>/types-integer-div-overflow.vlt"
+File: <exemples_path>/types-integer-div-overflow.vlt
 

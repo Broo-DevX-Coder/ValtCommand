@@ -8,5 +8,5 @@ TypeError: expected 'bool', got 'int'
 ------------------------------------------
 Condition of while loop must be boolean
 
-File: "<exemples_path>/loops-while-condition-type-error.vlt"
+File: <exemples_path>/loops-while-condition-type-error.vlt
 

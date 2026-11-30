@@ -1044,7 +1044,7 @@ Call `runtime.reset()` to remove script-created variables and user-defined funct
 
 ### 19. Known limitations
 
-- `print` and `println` display floating-point values with six significant decimal digits. For example, `PI` is displayed as `3.14159`, and `0.697077123` as `0.697077`. This affects display only; it does not change the stored value.
+- `print` and `println` display floating-point values using the runtime formatter. In the verified V1.0.0 binary, `PI`, `E`, and `TAU` print as `3.1415926535897932385`, `2.7182818284590452354`, and `6.283185307179586477`.
 - `format` supports named `{placeholder}` substitution only. It has no escaping for literal braces and no numeric precision, alignment, or padding specifiers.
 - Math functions use the platform’s C++ `long double` implementation. Precision, representable range, and overflow thresholds can differ across compilers and platforms; examples marked `≈` are approximate.
 - `abs`, `min`, `max`, and `clamp` have fixed `float` return types; they do not preserve integer input types.

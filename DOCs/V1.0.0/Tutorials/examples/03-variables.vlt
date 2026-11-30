@@ -1,0 +1,4 @@
+SET score<int> = 7
+CALL println value<int>:GET score END
+SET score = 2.6
+CALL println value<int>:GET score END

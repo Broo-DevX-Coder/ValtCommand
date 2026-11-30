@@ -8,5 +8,5 @@ TypeError: expected 'bool', got 'int'
 ------------------------------------------
 Condition of for loop must be boolean
 
-File: "<exemples_path>/loops-for-condition-error.vlt"
+File: <exemples_path>/loops-for-condition-error.vlt
 

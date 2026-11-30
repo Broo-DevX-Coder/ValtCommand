@@ -1,0 +1,9 @@
+FUNCTION double(value<int>)->int
+    RETURN GET value * 2
+END
+FUNCTION announce()->void
+    CALL println value<str>:"Ready" END
+END
+SET answer<int> = CALL double value<int>:21 END
+CALL println value<int>:GET answer END
+CALL announce END

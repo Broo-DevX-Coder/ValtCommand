@@ -4,5 +4,5 @@ SyntaxError: unexpected token 'END'
 ------------------------------------------
 3-|  END
 
-File: "<exemples_path>/errors-syntax-error.vlt"
+File: <exemples_path>/errors-syntax-error.vlt
 

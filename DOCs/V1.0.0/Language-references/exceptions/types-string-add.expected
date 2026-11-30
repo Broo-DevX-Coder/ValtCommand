@@ -7,5 +7,5 @@ TypeError: expected 'int | float', got 'str'
 ------------------------------------------
 This operation does not support types other than int or float
 
-File: "<exemples_path>/types-string-add.vlt"
+File: <exemples_path>/types-string-add.vlt
 

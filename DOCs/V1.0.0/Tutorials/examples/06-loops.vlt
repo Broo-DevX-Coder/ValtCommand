@@ -1,0 +1,11 @@
+SET count<int> = 1
+WHILE GET count <= 2 THEN
+    CALL println value<int>:GET count END
+    SET count = GET count + 1
+END
+FOR SET i<int> = 0; GET i < 3; SET i = GET i + 1 THEN
+    IF GET i == 1 THEN
+        CONTINUE
+    END
+    CALL println value<int>:GET i END
+END

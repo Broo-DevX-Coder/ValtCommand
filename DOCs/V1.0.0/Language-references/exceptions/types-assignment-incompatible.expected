@@ -4,5 +4,5 @@ TypeError: expected 'int', got 'str'
 ------------------------------------------
 2-|  SET value<int> = "bad"
 
-File: "<exemples_path>/types-assignment-incompatible.vlt"
+File: <exemples_path>/types-assignment-incompatible.vlt
 

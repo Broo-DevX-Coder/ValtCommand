@@ -1,0 +1,2 @@
+CALL println value<str>:"before" END
+CALL println value<str>:"after" END

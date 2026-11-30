@@ -1,0 +1,1 @@
+CALL println value<str>:"CLI ready" END

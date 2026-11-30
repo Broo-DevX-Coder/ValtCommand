@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(host LANGUAGES CXX)
+find_package(ValtCommand CONFIG REQUIRED)
+add_executable(host ../../examples/13-cpp-run.cpp)
+target_compile_features(host PRIVATE cxx_std_20)
+target_link_libraries(host PRIVATE ValtCommand::valtcommand)
+enable_testing()
+add_test(NAME host COMMAND host)

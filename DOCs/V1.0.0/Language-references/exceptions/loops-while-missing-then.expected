@@ -7,5 +7,5 @@ SyntaxError: unexpected token 'CALL'
 ------------------------------------------
 Forgot to add `THEN` after the condition
 
-File: "<exemples_path>/loops-while-missing-then.vlt"
+File: <exemples_path>/loops-while-missing-then.vlt
 

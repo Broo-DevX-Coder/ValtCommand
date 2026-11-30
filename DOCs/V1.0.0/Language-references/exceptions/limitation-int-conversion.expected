@@ -4,5 +4,5 @@ SyntaxError: unexpected token 'int'
 ------------------------------------------
 2-|  CALL int value<float>:2.5 END
 
-File: "<exemples_path>/limitation-int-conversion.vlt"
+File: <exemples_path>/limitation-int-conversion.vlt
 
