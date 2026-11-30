@@ -14,7 +14,7 @@ Lesson 01, or familiarity with running a `.vlt` file from a terminal.
 
 File-script diagnostics go to standard error; standard output stays empty. The CLI prints a blank line, error type and message, a dashed divider, numbered source line, and file path. Script errors exit 2: `NameError` is an unknown name, `TypeError` an incompatible type, `SyntaxError` invalid or incomplete source, and `RuntimeError` a failure during execution.
 
-Each example is a file in `examples/`; `.expected` captures stderr with its path replaced by `<exemples_path>`. Run one from the repo root with `valtc --file DOCs/V1.0.0/Tutorials/examples/09-undefined-variable.vlt`.
+Save the code as `09-undefined-variable.vlt` and run `valtc --file 09-undefined-variable.vlt`. In the output below, `/home/you/project/09-undefined-variable.vlt` shows where your own file is; use the path where you saved it. To see the process exit code, run `echo $?` on Linux or macOS, or `echo %ERRORLEVEL%` in Windows Command Prompt.
 
 A missing file is a CLI error: the interpreter never starts. Success exits 0.
 
@@ -36,7 +36,7 @@ NameError: 'missing' is not defined
 ------------------------------------------
 Unknown variable
 
-File: <exemples_path>/09-undefined-variable.vlt
+File: /home/you/project/09-undefined-variable.vlt
 
 ```
 
@@ -65,7 +65,7 @@ TypeError: expected 'int', got 'str'
 ------------------------------------------
 1-|  SET i<int> = "55"
 
-File: <exemples_path>/09-wrong-type.vlt
+File: /home/you/project/09-wrong-type.vlt
 
 ```
 
@@ -98,7 +98,7 @@ SyntaxError: unexpected token '(end of code!)'
 ------------------------------------------
 Expected `END` to close the IF statement.
 
-File: <exemples_path>/09-missing-end.vlt
+File: /home/you/project/09-missing-end.vlt
 
 ```
 
@@ -127,7 +127,7 @@ RuntimeError: division by zero
 ------------------------------------------
 1-|  SET result<float> = 1 / 0
 
-File: <exemples_path>/09-division-by-zero.vlt
+File: /home/you/project/09-division-by-zero.vlt
 
 ```
 

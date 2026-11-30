@@ -4,7 +4,7 @@ Skip this if you already know how to register a C++ callback with a scripting ru
 
 ## Goal
 
-Register a host callback, call it from ValtCommand, and return a host-side error safely.
+Register C++ functions that a ValtCommand script can call, with matching runtime types and useful failures.
 
 ## Prerequisites
 
@@ -12,72 +12,77 @@ Lesson 13, or familiarity with C++ lambdas and the ValtCommand runtime.
 
 ## How it works
 
-`add_external_function` registers a callback, its script-visible name, return type, and argument map. Each argument description is an `ExternalFunctionArgument` with five fields:
+`add_external_function(callback, name, return_type, arguments, is_any)` registers the function. Each map entry is a named `ExternalFunctionArgument`:
 
 | Field | Meaning |
 |---|---|
-| `type` | Declared ValtCommand type name, such as `int` or `str`. |
-| `is_const` | Whether the script argument is constant. |
-| `is_required` | Whether the caller must provide the argument. |
-| `is_any` | Whether the argument accepts any runtime value type. |
-| `default_value` | The value used when an optional argument is omitted. |
+| `type` | Declared ValtCommand parameter type, such as `int` or `str`. |
+| `is_const` | Constant metadata for the parameter; callback arguments arrive as values in a map, so this flag does not give the callback a way to change the caller’s variable. |
+| `is_required` | Requires the caller to provide this named argument. |
+| `is_any` | For this one parameter, accepts a value of any runtime type instead of enforcing `type`. |
+| `default_value` | Value used if an optional argument is omitted. |
 
-The callback receives `ExternalFunInType`; `arguments` maps argument names to `Value`s. A `Value` uses these C++ alternatives: `int` → `std::int64_t`, `float` → `long double`, `str` → `std::string`, `bool` → `bool`, and `void` → `std::monostate`. Include `<cstdint>`, `<string>`, and `<variant>` as needed. Match a callback’s returned variant to its declared result type.
+The separate final `is_any` parameter to `add_external_function` controls whether the function accepts extra named arguments beyond those in its map. For example, Format uses this function-level flag so `format` can receive placeholders such as `name` and `score`; an `ExternalFunctionArgument.is_any` flag on one parameter does not enable extra argument names.
 
-For success, return `ReturnResult<Value>` with `success = true` and `value` set. For failure, set `success = false`, `Message`, and `error_info.type` / `error_info.message`. The call fails in script; the host receives an unsuccessful `RunResult` whose `error.type` and `error.message` contain the callback diagnostic. The `is_any` flag allows extra named arguments for a function such as `format`; an `any` argument alone does not make operations like arithmetic on that value type-generic.
+The callback’s `Value` alternatives map to language types like this:
+
+| ValtCommand type | C++ callback value |
+|---|---|
+| `int` | `std::int64_t` |
+| `float` | `long double` |
+| `str` | `std::string` |
+| `bool` | `bool` |
+| `void` | `std::monostate` |
+
+Set `success = true` and put the value in `value` on success. For a failure, set `success = false`, `error_info.type`, and either `error_info.message` or `Message`; the runtime uses `Message` if the error-info message is empty. `Message` is not required when the diagnostic is in `error_info.message`. The host receives the type and message through `RunResult.error`.
 
 ## Runnable example
 
-The complete, tested host program is [`examples/14-native-functions.cpp`](examples/14-native-functions.cpp). It registers `increment(x<int>)`, which returns 5 for input 4, and rejects negative values with `ValueError`.
+This short example registers one `int` argument and returns a typed failure. The CTest program in [`examples/14-native-functions.cpp`](examples/14-native-functions.cpp) also checks all five return types, an `any`-typed argument, and a function accepting extra named arguments.
 
 ```cpp
 #include <valtcommand/valtcommand.hpp>
 #include <cstdint>
 #include <iostream>
+#include <variant>
 int main() {
     vltc::Runtime::RunTime runtime;
-    vltc::Runtime::ExternalFunctionArgument x{"int", false, true, false, int64_t{0}};
-    runtime.add_external_function([](vltc::ExternalFunInType in) {
-        vltc::ReturnResult<vltc::Value> out;
-        auto value = std::get<int64_t>(in.arguments.at("x"));
-        if (value < 0) {
-            out.success = false;
-            out.Message = "x must not be negative";
-            out.error_info.type = "ValueError";
-            out.error_info.message = out.Message;
-            return out;
-        }
-        out.success = true;
-        out.value = value + int64_t{1};
+    using Argument = vltc::Runtime::ExternalFunctionArgument;
+    using Result = vltc::ReturnResult<vltc::Value>;
+    Argument x{"int", false, true, false, int64_t{0}};
+    runtime.add_external_function([](vltc::ExternalFunInType) {
+        Result out;
+        out.success = false;
+        out.Message = "x must not be negative";
+        out.error_info.type = "ValueError";
         return out;
-    }, "increment", "int", {{"x", x}});
-    auto result = runtime.run("SET answer<int> = CALL increment x<int>:4 END");
-    if (!result || runtime.get_variable("answer").value != "5") return 1;
-    auto bad = runtime.run("CALL increment x<int>:-1 END");
-    if (bad || bad.error.type != "ValueError" || bad.error.message != "x must not be negative") return 2;
-    std::cout << "answer=5\n" << bad.error.type << ": " << bad.error.message << '\n';
+    }, "check", "int", {{"x", x}});
+    const auto result = runtime.run("CALL check x<int>:-1 END");
+    if (result) return 1;
+    std::cout << result.error.type << ": " << result.error.message << '\n';
 }
 ```
 
 **Expected output — Standard output:**
+
 ```text
-answer=5
 ValueError: x must not be negative
 ```
 
 **What each line does**
 
-- The host describes required parameter `x` as an `int` argument.
-- The callback reads the named value and either returns an `int64_t` success or a `ValueError` failure.
-- The host checks the successful result and then checks the failed script call’s returned diagnostic.
+- The `Argument` record declares the required script argument `x<int>`.
+- The callback marks failure, supplies a message and error type, and returns the result.
+- The script call stops with a failure; the host checks `RunResult` and prints its type and message.
+- The tested CTest example also confirms that float, string, bool, and void callbacks use the C++ types listed above.
 
-**Build and run:** Build the tutorial project and run `ctest --test-dir build/tutorials-cpp --output-on-failure`; the `14-native-functions` test checks both paths.
+**Build and run:** Configure and build the tutorial CMake project, then run `ctest --test-dir build/tutorials-cpp --output-on-failure`. Its `14-native-functions` test checks each callback type and failure output.
 
 ## Common mistakes
 
-- The argument name in the script must be `x`, matching the registered map key.
-- `std::int64_t` is the runtime representation of ValtCommand `int`; returning a different variant does not match the declared type.
-- A failure should set both `Message` and error information so the host gets a useful error type and message.
+- The argument label in the script must match the name in the registered map.
+- Return the C++ variant that matches the declared ValtCommand result type.
+- Set an error type as well as a message if the host needs a categorized failure.
 
 ## Next lesson
 

@@ -32,6 +32,8 @@ Here are 11 useful signatures. “Optional” means the named argument can be le
 
 `format` uses named placeholders. Each `{name}` is replaced with the value of the argument named `name`; several different placeholders and repeated placeholders are supported. It does not treat bare `{}` as a positional slot. `print` and `println` display floating-point values with the runtime formatter’s full output; on the checked V1.0.0 binary, `PI` prints as `3.1415926535897932385`.
 
+`PI`, `E`, `TAU`, `INF`, `NAN`, `INT_MIN`, `INT_MAX`, `FLOAT_MIN`, `FLOAT_MAX`, and `FLOAT_EPSILON` are built-in constants: they are already available by name without a declaration.
+
 ## Runnable example
 
 ```vlt
