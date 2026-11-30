@@ -49,7 +49,7 @@ Division by zero raises `RuntimeError: division by zero` for both integer and fl
 
 ## Constants, `NAN`, and `INF`
 
-The runtime registers `PI`, `E`, `TAU`, `INF`, and `NAN` as floating-point constants. Their tested display values were `3.14159`, `2.71828`, `6.28319`, `inf`, and `nan`. The same example also confirmed that `isnan(NAN)` and `isinf(INF)` return `true`: [constants example](examples/types-constants.vlt), [captured output](exceptions/types-constants.expected).
+The runtime registers `PI`, `E`, `TAU`, `INF`, and `NAN` as floating-point constants. Their display values in the verified V1.0.0 binary were `3.1415926535897932385`, `2.7182818284590452354`, `6.283185307179586477`, `inf`, and `nan`. The same example also confirmed that `isnan(NAN)` and `isinf(INF)` return `true`: [constants example](examples/types-constants.vlt), [captured output](exceptions/types-constants.expected).
 
 The [comparison example](examples/types-nan-inf-comparisons.vlt) records `NAN == NAN` as false, `NAN != NAN` as true, `NAN < 1` as false, and `INF == INF` and `INF > 1` as true. Ordinary arithmetic can preserve or produce non-finite values: `INF + 1` prints `inf`, `INF - INF` and `INF / INF` print `-nan`, and `NAN + 1` prints `nan`. These outputs are recorded in the [comparison output](exceptions/types-nan-inf-comparisons.expected) and the [operation example](examples/types-nan-inf-operations.vlt) with [its output](exceptions/types-nan-inf-operations.expected). Power treats these results specially: `NAN ** 2` raises `ValueError` in [this example](examples/types-nan-power.vlt) ([output](exceptions/types-nan-power.expected)), while `INF ** 2` raises `OverflowError` in [this example](examples/types-inf-power.vlt) ([output](exceptions/types-inf-power.expected)).
 
