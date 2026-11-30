@@ -8,5 +8,5 @@ SyntaxError: unexpected token 'IF'
 ------------------------------------------
 Use `ELSE THEN IF ... END` for an else-if branch.
 
-File: "<exemples_path>/statements-else-if.vlt"
+File: <exemples_path>/statements-else-if.vlt
 

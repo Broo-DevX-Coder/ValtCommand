@@ -7,5 +7,5 @@ SyntaxError: unexpected token '(end of code!)'
 ------------------------------------------
 Expected `END` to close the FOR loop.
 
-File: "<exemples_path>/loops-for-missing-end.vlt"
+File: <exemples_path>/loops-for-missing-end.vlt
 

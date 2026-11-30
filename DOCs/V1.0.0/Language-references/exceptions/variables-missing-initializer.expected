@@ -7,5 +7,5 @@ SyntaxError: unexpected token '(end of code!)'
 ------------------------------------------
 Unexpected end of input while parsing
 
-File: "<exemples_path>/variables-missing-initializer.vlt"
+File: <exemples_path>/variables-missing-initializer.vlt
 

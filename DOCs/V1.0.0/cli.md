@@ -149,7 +149,7 @@ When the script fails (a parse error or a runtime error), the CLI prints to **st
 
 1. an empty line,
 2. the formatted error from `Errors::formatter` (type, message, separator line, numbered source line),
-3. the line `File: "<absolute path>"` followed by an empty line, only if the error belongs to a file.
+3. the line `File: <absolute path>` followed by an empty line, only if the error belongs to a file.
 
 Example:
 
@@ -158,7 +158,7 @@ TypeError: expected 'int', got 'str'
 ------------------------------------------
 1-|  SET i<int> = "55"
 
-File: "/path/to/project/tests/n.vlt"
+File: /path/to/project/tests/n.vlt
 ```
 
 Details:

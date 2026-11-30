@@ -7,5 +7,5 @@ TypeError: expected 'int | float', got 'any'
 ------------------------------------------
 This operation does not support types other than int or float
 
-File: "<exemples_path>/types-any-arithmetic.vlt"
+File: <exemples_path>/types-any-arithmetic.vlt
 

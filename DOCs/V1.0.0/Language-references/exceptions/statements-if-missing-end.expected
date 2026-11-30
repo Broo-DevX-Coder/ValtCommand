@@ -7,5 +7,5 @@ SyntaxError: unexpected token '(end of code!)'
 ------------------------------------------
 Expected `END` to close the IF statement.
 
-File: "<exemples_path>/statements-if-missing-end.vlt"
+File: <exemples_path>/statements-if-missing-end.vlt
 

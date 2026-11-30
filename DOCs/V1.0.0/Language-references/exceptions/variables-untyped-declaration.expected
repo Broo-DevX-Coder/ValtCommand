@@ -7,5 +7,5 @@ NameError: 'x' is not defined
 ------------------------------------------
 Unknown variable
 
-File: "<exemples_path>/variables-untyped-declaration.vlt"
+File: <exemples_path>/variables-untyped-declaration.vlt
 

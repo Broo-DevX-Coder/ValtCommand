@@ -4,5 +4,5 @@ RuntimeError: division by zero
 ------------------------------------------
 2-|  SET quotient<float> = 1 / 0
 
-File: "<exemples_path>/errors-division-by-zero.vlt"
+File: <exemples_path>/errors-division-by-zero.vlt
 

@@ -7,5 +7,5 @@ IncompatibleTypesError: Invalid operand types for ordered comparison between `st
 ------------------------------------------
 Ordered comparisons require numeric operands
 
-File: "<exemples_path>/types-string-order.vlt"
+File: <exemples_path>/types-string-order.vlt
 

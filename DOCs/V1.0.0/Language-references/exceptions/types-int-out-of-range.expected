@@ -5,5 +5,5 @@ OverflowError: cannot convert non-finite or out-of-range float to int
 ------------------------------------------
 3-|  CALL println value<int>:-9223372036854775809 END
 
-File: "<exemples_path>/types-int-out-of-range.vlt"
+File: <exemples_path>/types-int-out-of-range.vlt
 

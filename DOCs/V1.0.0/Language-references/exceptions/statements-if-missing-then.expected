@@ -8,5 +8,5 @@ SyntaxError: unexpected token 'CALL'
 ------------------------------------------
 Use `ELSE THEN IF ... END` for an else-if branch.
 
-File: "<exemples_path>/statements-if-missing-then.vlt"
+File: <exemples_path>/statements-if-missing-then.vlt
 

@@ -7,5 +7,5 @@ NameError: 'local' is not defined
 ------------------------------------------
 Unknown variable
 
-File: "<exemples_path>/variables-if-local-scope.vlt"
+File: <exemples_path>/variables-if-local-scope.vlt
 
