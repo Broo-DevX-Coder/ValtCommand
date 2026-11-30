@@ -1,46 +1,62 @@
 # Conditions with IF and ELSE
 
-Skip this if you already know boolean expressions.
+Skip this if you already know how boolean conditions select branches.
 
 ## Goal
 
-Choose a branch using a boolean condition.
+Choose one block of code using a comparison.
 
 ## Prerequisites
 
-Boolean expressions. You need ValtCommand 1.0.0 installed and available as `valtc` for script lessons. For the C++ lessons, you also need the installed CMake package and a C++20 compiler.
+Lessons 02–04, or familiarity with boolean expressions.
 
 ## How it works
 
-Write `IF condition THEN`, then the statements for the true case, optionally `ELSE THEN` and its statements, and finish the whole conditional with `END`. The condition must have type `bool`; comparisons such as `GET temperature > 25` produce booleans. Branches have their own local scope. Indentation helps humans read the blocks, but `END` marks where a block finishes.
+An `IF` statement has the form `IF condition THEN statements END`. The condition must have type `bool`; comparisons such as `GET score >= 90` produce a boolean. To add an alternative, use `ELSE THEN statements END` before the final `END` that closes the whole IF. Indentation is for readability; the `END` keywords determine where blocks close.
+
+For several cases, ValtCommand does not use a special `ELSE IF` token. Put another `IF` inside the `ELSE THEN` block and close both blocks with `END`. Each branch has a child scope. A variable declared inside a branch is local to that branch and cannot be read after the conditional. A variable declared before the IF can be assigned from a branch and read afterward.
+
+This example prints a grade using a nested IF chain. It declares the score before the branches, so the branch conditions can all read the same value.
 
 ## Runnable example
 
 ```vlt
-SET temperature<int> = 30
-IF GET temperature > 25 THEN
-    CALL println value<str>:"warm" END
+SET score<int> = 82
+IF GET score >= 90 THEN
+    CALL println value<str>:"A" END
 ELSE THEN
-    CALL println value<str>:"cool" END
+    IF GET score >= 70 THEN
+        CALL println value<str>:"B" END
+    ELSE THEN
+        CALL println value<str>:"Keep practicing" END
+    END
 END
 ```
 
-**Expected output** (standard output):
+**Expected output — Standard output:**
 ```text
-warm
+B
 ```
 
-**Run it:** Run `valtc --file condition.vlt`.
+**What each line does**
+
+- Line 1 creates the score outside either branch.
+- Lines 2–3 test and print the first case.
+- Lines 4–9 contain the nested IF and its alternative.
+- Line 10 closes the outer IF.
+
+**Run it:** Save as `condition.vlt` and run `valtc --file condition.vlt`.
 
 ## Common mistakes
 
-- Leaving out `THEN` or the final `END` makes the block incomplete and causes a syntax error.
-- A number such as `1` is not a condition; compare values to make a boolean.
+- Forgetting `THEN` or an `END` leaves the statement incomplete and causes a `SyntaxError`.
+- `IF 1 THEN` is invalid because an integer is not a boolean condition.
+- A name declared only inside a branch is out of scope after that branch; declare it before the IF if you need it later.
 
 ## Next lesson
 
-[06 Loops](06-loops.md)
+[Loops](06-loops.md)
 
 ## Going deeper (optional)
 
-[Full reference: statements.md](../Language-references/statements.md)
+[Statements reference](../Language-references/statements.md)

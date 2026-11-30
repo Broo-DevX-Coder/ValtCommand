@@ -1,49 +1,66 @@
 # Repeat work with loops
 
-Skip this if you already know conditions and SET/GET.
+Skip this if you already know how to repeat a block with a condition or counter.
 
 ## Goal
 
-Run a block repeatedly with WHILE.
+Use both `WHILE` and `FOR` loops.
 
 ## Prerequisites
 
-Conditions and set/get. You need ValtCommand 1.0.0 installed and available as `valtc` for script lessons. For the C++ lessons, you also need the installed CMake package and a C++20 compiler.
+Lessons 03–05, or familiarity with variables and boolean conditions.
 
 ## How it works
 
-`WHILE condition THEN` repeats its body while the condition is `True`. It ends with `END`. Update a loop variable inside the body so the condition eventually becomes false. `BREAK` and `CONTINUE` are available inside loops, but the first lesson is clearer with a counter. A loop condition must be boolean.
+`WHILE condition THEN ... END` checks its boolean condition before each iteration. Change a value used by the condition so the loop eventually finishes. A `FOR` loop has three expressions separated by semicolons: `FOR initializer; condition; update THEN ... END`. It evaluates the initializer once, checks the condition, runs the body, performs the update, then checks again. In the header, the initializer can declare a typed variable. That variable belongs to the loop scope and is not available after the loop.
+
+Both loop conditions must be boolean. `BREAK` exits the innermost active loop, and `CONTINUE` skips the remaining body; in a `FOR`, the update still runs after `CONTINUE`. Use these controls only inside loop bodies. Their behavior outside a loop is an unusual V1.0.0 limitation covered in lesson 10.
+
+The example uses `WHILE` to count to two, then `FOR` to count to three. It prints the loop variable from inside each body.
 
 ## Runnable example
 
 ```vlt
 SET count<int> = 1
-WHILE GET count <= 3 THEN
+WHILE GET count <= 2 THEN
     CALL println value<int>:GET count END
     SET count = GET count + 1
 END
-CALL println value<str>:"finished" END
+FOR SET i<int> = 0; GET i < 3; SET i = GET i + 1 THEN
+    IF GET i == 1 THEN
+        CONTINUE
+    END
+    CALL println value<int>:GET i END
+END
 ```
 
-**Expected output** (standard output):
+**Expected output — Standard output:**
 ```text
 1
 2
-3
-finished
+0
+2
 ```
 
-**Run it:** Run `valtc --file loop.vlt`.
+**What each line does**
+
+- Lines 1–5 declare and update the `WHILE` counter until it reaches 3.
+- Line 6 declares `i`, checks `i < 3`, and gives the update expression.
+- Lines 7–9 skip the iteration where `i` is 1, then print other values.
+- Line 10 closes the `FOR` loop.
+
+**Run it:** Save as `loop.vlt` and run `valtc --file loop.vlt`.
 
 ## Common mistakes
 
-- If the body never changes a value that can end the condition, the loop may run forever.
-- A non-boolean WHILE condition is a type error.
+- Missing a semicolon or one of the three FOR expressions makes the header invalid.
+- A loop that never changes its controlling value can run forever.
+- A numeric condition such as `GET i` is a type error; compare it to produce a boolean.
 
 ## Next lesson
 
-[07 Functions](07-functions.md)
+[Functions](07-functions.md)
 
 ## Going deeper (optional)
 
-[Full reference: loops.md](../Language-references/loops.md)
+[Loops reference](../Language-references/loops.md)

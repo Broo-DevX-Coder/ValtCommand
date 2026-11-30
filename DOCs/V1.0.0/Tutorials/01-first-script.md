@@ -1,41 +1,55 @@
-# Running your first script
-
-Skip this if you already know absolute beginners.
+# Run your first script
 
 ## Goal
 
-Create a file and run it with valtc.
+Save a small program and run it with `valtc`.
 
 ## Prerequisites
 
-Absolute beginners. You need ValtCommand 1.0.0 installed and available as `valtc` for script lessons. For the C++ lessons, you also need the installed CMake package and a C++20 compiler.
+A terminal and a ValtCommand 1.0.0 `valtc` executable.
 
 ## How it works
 
-Save ValtCommand source in a `.vlt` file, then pass its path with `--file`. The current directory is where relative paths are resolved. A script can call `println` to write a line to standard output. Calls use the form `CALL name argument<type>:value END`; this example uses one string argument. The language keywords are uppercase, and strings can use double quotes.
+ValtCommand source files conventionally use the `.vlt` extension. `valtc --file hello.vlt` reads and runs the file from the current working directory. You can also pass a path to a file elsewhere. The script’s own output goes to standard output, so you can read it in the terminal or redirect it as you would other command output.
+
+A call starts with `CALL`, names a function, gives any named arguments, and ends with `END`. In this example, `println` receives a string argument called `value`. It prints the text and adds a newline. Keywords are uppercase, while function names and type names are lowercase. Text can use either single or double quotes.
+
+Comments let you annotate source without running it. `//` starts a line comment; `/*` and `*/` surround a block comment. The runnable example includes both forms.
 
 ## Runnable example
 
 ```vlt
+// A line comment
+/* A block comment */
 CALL println value<str>:"Hello, ValtCommand!" END
 ```
 
-**Expected output** (standard output):
+**Expected output — Standard output:**
 ```text
 Hello, ValtCommand!
 ```
 
-**Run it:** `valtc --file hello.vlt`
+**What each line does**
+
+- Line 1 is ignored as a comment.
+- Line 2 is also ignored; the comment ends at `*/`.
+- Line 3 calls `println` with the `str` value and ends the call with `END`.
+
+**Run it:** Save the example as `hello.vlt`, then run `valtc --file hello.vlt`.
 
 ## Common mistakes
 
-- An unknown option is rejected by the CLI parser; check spelling and use `valtc --help` for the available flags.
-- Use `--eval` for a short one-line experiment, or save the code as a `.vlt` file for repeat runs.
+- For a wrong path, `valtc --file missing.vlt` has empty standard output. Standard error is:
+  ```text
+  Cannot open file: "<absolute normalized path>"
+  ```
+  It exits with code 3; check the current folder or correct the path.
+- A call without its closing `END` reports `SyntaxError: unexpected token '(end of code!)'`. Add `END` to close the call.
 
 ## Next lesson
 
-[02 Values And Types](02-values-and-types.md)
+[Values and types](02-values-and-types.md)
 
 ## Going deeper (optional)
 
-[Full reference: cli.md](../cli.md)
+[CLI reference](../cli.md)

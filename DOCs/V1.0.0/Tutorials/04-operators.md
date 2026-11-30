@@ -1,48 +1,65 @@
 # Operators and precedence
 
-Skip this if you already know basic arithmetic.
+Skip this if you already know arithmetic, comparisons, and boolean logic.
 
 ## Goal
 
-Combine arithmetic, comparisons, and parentheses safely.
+Use arithmetic and logical operators while controlling how expressions group.
 
 ## Prerequisites
 
-Basic arithmetic. You need ValtCommand 1.0.0 installed and available as `valtc` for script lessons. For the C++ lessons, you also need the installed CMake package and a C++20 compiler.
+Lessons 02–03, or familiarity with typed values and variables.
 
 ## How it works
 
-Arithmetic includes `+`, `-`, `*`, `/`, `%%` (integer division), `%` (remainder), and `**` (power). Multiplication and division bind more tightly than addition and subtraction, and power binds more tightly than a leading minus. Comparisons such as `<` produce booleans. Parentheses make your intended grouping clear. Logical operators require boolean operands.
+The arithmetic operators are `+`, `-`, `*`, `/`, `%%` (truncated integer division), `%` (remainder), and `**` (power). `*` and `/` bind more tightly than `+` and `-`. Power is right-associative, so `2 ** 3 ** 2` means `2 ** (3 ** 2)` and evaluates to 512. Power binds more tightly than unary minus, so `-2 ** 2` means `-(2 ** 2)` and evaluates to -4. Parentheses make grouping visible.
+
+When both operands are integers, `/` returns a float: `7 / 2` is `3.5`. `%%` truncates the quotient toward zero and also returns a float: `7 %% 2` is `3.0` (printed as `3`). `%` returns the remainder as a float. Comparisons such as `==` and `<` return booleans. Logical `&&` means AND, `||` means OR, and `!` means NOT; they require boolean operands.
 
 ## Runnable example
 
 ```vlt
-SET total<float> = 2 + 3 * 4
-SET power<float> = 2 ** 3 ** 2
+SET quotient<float> = 7 / 2
+SET whole<float> = 7 %% 2
 SET remainder<float> = 7 % 2
-CALL println value<float>:GET total END
-CALL println value<float>:GET power END
+SET power<int> = 2 ** 3 ** 2
+SET negative<int> = -2 ** 2
+CALL println value<float>:GET quotient END
+CALL println value<float>:GET whole END
 CALL println value<float>:GET remainder END
+CALL println value<int>:GET power END
+CALL println value<int>:GET negative END
+CALL println value<bool>:(GET whole == 3) && !(GET remainder == 0) END
 ```
 
-**Expected output** (standard output):
+**Expected output — Standard output:**
 ```text
-14
-512
+3.5
+3
 1
+512
+-4
+true
 ```
 
-**Run it:** Run `valtc --file operators.vlt`.
+**What each line does**
+
+- Lines 1–3 compare division, integer division, and remainder on integer operands.
+- Lines 4–5 show right-associative power and power binding tighter than unary minus.
+- Lines 6–10 print the numeric results.
+- Line 11 combines a comparison, AND, and NOT to produce a boolean.
+
+**Run it:** Save as `operators.vlt` and run `valtc --file operators.vlt`.
 
 ## Common mistakes
 
-- `%` and `%%` are not interchangeable: `%` gives a remainder, while `%%` truncates the quotient.
-- Division by zero reports a runtime error.
+- `%` and `%%` differ: one returns a remainder, the other a truncated quotient.
+- `1 < 2 < 3` is not a chained comparison. Compare separately and combine with `&&`.
 
 ## Next lesson
 
-[05 Conditions](05-conditions.md)
+[Conditions](05-conditions.md)
 
 ## Going deeper (optional)
 
-[Full reference: expressions-and-operators.md](../Language-references/expressions-and-operators.md)
+[Expressions and operators reference](../Language-references/expressions-and-operators.md)
