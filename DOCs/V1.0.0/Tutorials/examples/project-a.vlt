@@ -1,5 +1,25 @@
-// ValtCommand 1.0.0 tutorial project A
-SET first<int> = 12
-SET second<int> = 8
-SET total<int> = GET first + GET second
-CALL println value<str>:CALL format text<str>:"Combined score: {score}" score<int>:GET total END END
+SET name<str> = CALL input prompt<str>:"Your name: " END
+SET score1<int> = 78
+SET score2<int> = 82
+SET total<int> = 0
+FOR SET index<int> = 0; GET index < 2; SET index = GET index + 1 THEN
+    IF GET index == 0 THEN
+        SET total = GET total + GET score1
+    ELSE THEN
+        SET total = GET total + GET score2
+    END
+END
+FUNCTION grade(total<int>) -> str
+    IF GET total >= 160 THEN
+        RETURN "A"
+    ELSE THEN
+        IF GET total >= 150 THEN
+            RETURN "B"
+        ELSE THEN
+            RETURN "C"
+        END
+    END
+END
+SET grade_text<str> = CALL grade total<int>:GET total END
+SET message<str> = CALL format text<str>:"{name}: total {score}, grade {grade}" name<str>:GET name score<int>:GET total grade<str>:GET grade_text END
+CALL println value<str>:GET message END
