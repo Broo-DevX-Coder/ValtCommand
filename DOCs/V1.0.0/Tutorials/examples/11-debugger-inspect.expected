@@ -1,0 +1,17 @@
+> +---------------+----------+-----------+----------+----------------------+
+| Name          | Scope ID | Data Type | Constant | Value                |
++---------------+----------+-----------+----------+----------------------+
+| total         | 0        | int       | False    | 3                    |
+| index         | 0        | int       | False    | 0                    |
+| FLOAT_MAX     | 0        | float     | True     | 1.18973e+4932        |
+| INT_MAX       | 0        | int       | True     | 9223372036854775807  |
+| INT_MIN       | 0        | int       | True     | -9223372036854775808 |
+| NAN           | 0        | float     | True     | nan                  |
+| INF           | 0        | float     | True     | inf                  |
+| E             | 0        | float     | True     | 2.71828              |
+| FLOAT_EPSILON | 0        | float     | True     | 1.0842e-19           |
+| FLOAT_MIN     | 0        | float     | True     | 3.3621e-4932         |
+| TAU           | 0        | float     | True     | 6.28319              |
+| PI            | 0        | float     | True     | 3.14159              |
++---------------+----------+-----------+----------+----------------------+
+> 3

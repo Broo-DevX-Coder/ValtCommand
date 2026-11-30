@@ -21,6 +21,14 @@ for source in "$ROOT"/examples/*.vlt; do
     printf 'c\n' | "$VALTC" --debug --break "$source:2" --file "$source" >"$TMP/out" 2>"$TMP/err"
     diff -u "$expected" "$TMP/out"
     [[ ! -s "$TMP/err" ]] || { echo "$name: unexpected standard error" >&2; cat "$TMP/err" >&2; exit 1; }
+  elif [[ "$name" == 11-debugger-inspect ]]; then
+    printf 'sv\nc\n' | "$VALTC" --debug --break "$source:5" --file "$source" >"$TMP/out" 2>"$TMP/err"
+    diff -u "$expected" "$TMP/out"
+    [[ ! -s "$TMP/err" ]] || { echo "$name: unexpected standard error" >&2; cat "$TMP/err" >&2; exit 1; }
+  elif [[ "$name" == project-a ]]; then
+    printf 'Sara\n' | "$VALTC" --file "$source" >"$TMP/out" 2>"$TMP/err"
+    diff -u "$expected" "$TMP/out"
+    [[ ! -s "$TMP/err" ]] || { echo "$name: unexpected standard error" >&2; cat "$TMP/err" >&2; exit 1; }
   elif [[ "$name" == 09-* ]]; then
     set +e
     "$VALTC" --file "$source" >"$TMP/out" 2>"$TMP/err"
