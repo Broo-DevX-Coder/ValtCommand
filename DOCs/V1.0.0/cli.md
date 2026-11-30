@@ -163,7 +163,7 @@ File: /path/to/project/tests/n.vlt
 
 Details:
 - The source line shown is read again from the file named in the error. If that file cannot be read, the source part is empty.
-- The file path is the absolute, normalized path and is printed with quotes.
+- The file path is the absolute, normalized path and is printed without quotes.
 - For `--eval`, the shown source is the eval text, no `File:` line is printed, and no empty line follows the error.
 - The error can belong to a different file than the main file, and the file shown is always the one where the error happened.
 - The exit code is `2`.
