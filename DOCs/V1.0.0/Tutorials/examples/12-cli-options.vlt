@@ -1,2 +1,1 @@
-// ValtCommand 1.0.0 tutorial example
 CALL println value<str>:"CLI ready" END

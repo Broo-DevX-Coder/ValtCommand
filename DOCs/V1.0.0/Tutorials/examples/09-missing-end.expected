@@ -1,0 +1,10 @@
+
+SyntaxError: unexpected token '(end of code!)'
+------------------------------------------
+2-|      CALL println value<str>:"inside" END
+
+------------------------------------------
+Expected `END` to close the IF statement.
+
+File: <exemples_path>/09-missing-end.vlt
+

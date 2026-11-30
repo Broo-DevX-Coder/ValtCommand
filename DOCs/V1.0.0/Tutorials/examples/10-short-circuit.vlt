@@ -1,3 +1,6 @@
-// ValtCommand 1.0.0 tutorial example
-CALL println value<bool>:False && (1 / 0 > 1) END
-CALL println value<bool>:True || (1 / 0 > 1) END
+FUNCTION rhs()->bool
+    CALL println value<str>:"SIDE_EFFECT" END
+    RETURN True
+END
+CALL println value<bool>:False && (CALL rhs END) END
+CALL println value<bool>:True || (CALL rhs END) END

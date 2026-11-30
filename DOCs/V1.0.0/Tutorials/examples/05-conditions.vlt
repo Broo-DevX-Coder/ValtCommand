@@ -1,7 +1,10 @@
-// ValtCommand 1.0.0 tutorial example
-SET temperature<int> = 30
-IF GET temperature > 25 THEN
-    CALL println value<str>:"warm" END
+SET score<int> = 82
+IF GET score >= 90 THEN
+    CALL println value<str>:"A" END
 ELSE THEN
-    CALL println value<str>:"cool" END
+    IF GET score >= 70 THEN
+        CALL println value<str>:"B" END
+    ELSE THEN
+        CALL println value<str>:"Keep practicing" END
+    END
 END
