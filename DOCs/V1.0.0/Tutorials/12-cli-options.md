@@ -1,18 +1,31 @@
-# Choose common valtc options
+# CLI options
 
-Skip this if you already know running commands in a terminal.
+Skip this if you already know how to run programs with command-line options.
 
 ## Goal
 
-Run code from a file or directly, and find CLI help.
+Choose a source input, turn on debugging, and understand basic CLI outcomes.
 
 ## Prerequisites
 
-Running commands in a terminal. You need ValtCommand 1.0.0 installed and available as `valtc` for script lessons. For the C++ lessons, you also need the installed CMake package and a C++20 compiler.
+Lesson 01, or familiarity with running commands in a terminal.
 
 ## How it works
 
-`valtc --file program.vlt` runs a source file. `valtc --eval "...source..."` runs source text directly. Use only one source option at a time. `--help` lists the options and `--version` prints version information. `--debug` enables debugger mode; combine it with `--break` for a chosen line or `--logs` to print debugger messages to standard error. Script output goes to standard output; diagnostics and debugger logs go to standard error.
+`valtc` accepts a source file or source text. These common options are verified for V1.0.0:
+
+| Option | What it does |
+|---|---|
+| `-f`, `--file FILE` | Run the source file. Relative paths use the current working directory. |
+| `-e`, `--eval CODE` | Run non-empty source text directly. |
+| `-d`, `--debug` | Enable debugger mode. |
+| `--break VALUE...` | Register one or more line breakpoints; requires debug mode. |
+| `-l`, `--logs` | Write debugger logs to standard error; requires debug mode. |
+| `--log-file FILE` | Write debugger logs to a file; requires debug mode and takes priority over `--logs`. |
+| `-h`, `--help` | Print help and exit successfully. |
+| `-v`, `--version` | Print version and license text, then exit successfully. |
+
+Give one source option, not both. With no arguments, `valtc` prints `No work to do ...` to standard error, exits with code 1, and does not print help. A missing file path prints `Cannot open file: "<absolute normalized path>"` to standard error and exits with code 3. A script syntax or runtime failure exits with code 2; successful runs exit 0. The example uses `--eval`, so it does not need a source file.
 
 ## Runnable example
 
@@ -20,22 +33,49 @@ Running commands in a terminal. You need ValtCommand 1.0.0 installed and availab
 CALL println value<str>:"CLI ready" END
 ```
 
-**Expected output** (standard output):
+**Expected output — Standard output:**
 ```text
 CLI ready
 ```
 
-**Run it:** Run `valtc --eval 'CALL println value<str>:"CLI ready" END'`.
+**Run it:** `valtc --eval 'CALL println value<str>:"CLI ready" END'`.
+
+**What each line does**
+
+- The source calls `println` with a string and ends the call.
+- `--eval` supplies this source directly to the interpreter.
 
 ## Common mistakes
 
-- Passing both `--file` and `--eval` is rejected by the CLI.
-- A missing file path produces “Cannot open file” and exit code 3.
+- Combining `--file` and `--eval` is rejected by the CLI parser.
+- `--logs` and `--break` require `--debug`; without it, they do not enable debugging.
+- A missing file is a CLI error, not a script error:
+
+  Command: `valtc --file missing.vlt`
+
+  **Standard output:** *(empty)*
+
+  **Standard error:**
+  ```text
+  Cannot open file: "<absolute normalized path>"
+  ```
+
+  **Exit code:** `3`.
+- With no arguments, the CLI prints no help:
+
+  **Standard output:** *(empty)*
+
+  **Standard error:**
+  ```text
+  No work to do ...
+  ```
+
+  **Exit code:** `1`.
 
 ## Next lesson
 
-[13 Cpp Run](13-cpp-run.md)
+[C++ embedding](13-cpp-run.md)
 
 ## Going deeper (optional)
 
-[Full reference: cli.md](../cli.md)
+[CLI reference](../cli.md)

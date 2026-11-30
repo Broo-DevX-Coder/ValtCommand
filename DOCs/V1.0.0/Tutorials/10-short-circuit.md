@@ -1,43 +1,65 @@
-# Short-circuit logic and limitations
+# Short-circuit logic and known limitations
 
-Skip this if you already know boolean expressions.
+Skip this if you already know how boolean short-circuit evaluation works.
 
 ## Goal
 
-Understand when logical expressions skip their right side.
+See when `&&` and `||` skip work, then recognize important V1.0.0 limits.
 
 ## Prerequisites
 
-Boolean expressions. You need ValtCommand 1.0.0 installed and available as `valtc` for script lessons. For the C++ lessons, you also need the installed CMake package and a C++20 compiler.
+Lessons 02–04, or familiarity with boolean values and expressions.
 
 ## How it works
 
-`&&` and `||` evaluate from left to right. If the left side of `&&` is `False`, the whole expression is already false, so the right side is skipped. If the left side of `||` is `True`, the whole expression is already true, so the right side is skipped. Both sides must still be valid expressions with boolean result types. V1.0.0 does not provide `IMPORT`, `int()`, `float()`, or `str()` conversion functions. Do not use `BREAK` or `CONTINUE` outside a loop.
+Logical AND is `&&`, OR is `||`, and NOT is `!`. Both operands of `&&` and `||` must have boolean type, but evaluation is short-circuited from left to right. If the left side of `False && right` is false, the right side is not evaluated. If the left side of `True || right` is true, the right side is not evaluated. This can skip a function call and its side effect, not just a calculation. The semantic analyzer still checks that the whole expression is well-typed.
+
+The example calls `rhs` only when its result is needed. The `SIDE_EFFECT` line would appear if the function ran. It does not appear because both expressions have left values that determine the result.
+
+V1.0.0 also has limitations to keep in mind:
+
+- `BREAK` and `CONTINUE` outside a loop do nothing and report no error.
+- Float-to-int conversion in assignments and function arguments truncates silently toward zero; a typed function argument such as `value<int>:2.6` supplies the integer `2`.
+- A quoted string cannot contain a literal line break; use `
+`.
+- `int()`, `float()`, and `str()` are unavailable, and `IMPORT` is unsupported.
+- Self-recursion, mutual recursion, and calls before a function definition are rejected.
+- There is no tool to bundle a `.vlt` script as a standalone executable. A script needs `valtc`; embedding the runtime in a C++ app is the current standalone-shipping route.
 
 ## Runnable example
 
 ```vlt
-CALL println value<bool>:False && (1 / 0 > 1) END
-CALL println value<bool>:True || (1 / 0 > 1) END
+FUNCTION rhs()->bool
+    CALL println value<str>:"SIDE_EFFECT" END
+    RETURN True
+END
+CALL println value<bool>:False && (CALL rhs END) END
+CALL println value<bool>:True || (CALL rhs END) END
 ```
 
-**Expected output** (standard output):
+**Expected output — Standard output:**
 ```text
-False
+false
 true
 ```
 
-**Run it:** Run `valtc --file logic.vlt`.
+**What each line does**
+
+- Lines 1–4 define a function that prints a marker and returns `True`.
+- Line 5 prints false without calling `rhs` because the left side decides `&&`.
+- Line 6 prints true without calling `rhs` because the left side decides `||`.
+
+**Run it:** Save as `logic.vlt` and run `valtc --file logic.vlt`.
 
 ## Common mistakes
 
-- The skipped division does not error at runtime; changing the left side so the right side is needed makes division by zero fail.
-- A boolean operator cannot combine an integer with a boolean; compare the integer first.
+- Expecting `SIDE_EFFECT` to appear here: neither right-side call is evaluated.
+- Assuming short-circuiting lets a non-boolean expression pass type checking. Both sides still need valid boolean types.
 
 ## Next lesson
 
-[11 Debugger](11-debugger.md)
+[Debugger and tracer](11-debugger.md)
 
 ## Going deeper (optional)
 
-[Full reference: limitations.md](../Language-references/limitations.md)
+[Known limitations reference](../Language-references/limitations.md)

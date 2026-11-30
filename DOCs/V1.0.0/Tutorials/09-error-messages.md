@@ -1,42 +1,173 @@
-# Read common error messages
+# Error messages
 
-Skip this if you already know running a script.
+Skip this if you already know how to use a diagnostic to find a source-code problem.
 
 ## Goal
 
-Use an error’s type, message, and source line to find a fix.
+Read four common script errors and distinguish them from CLI file errors.
 
 ## Prerequisites
 
-Running a script. You need ValtCommand 1.0.0 installed and available as `valtc` for script lessons. For the C++ lessons, you also need the installed CMake package and a C++20 compiler.
+Lesson 01, or familiarity with running a `.vlt` file from a terminal.
 
 ## How it works
 
-When a file script fails, `valtc` prints a formatted error to standard error and exits with code 2. The type names are clues: `SyntaxError` means the source shape is invalid, `NameError` means a name could not be found, and `TypeError` means an expression or argument has the wrong type. The formatter includes a numbered source line and, for file runs, the file path. This example intentionally fails because `GET missing` names no declared variable.
+File-script diagnostics go to standard error; standard output stays empty. The CLI prints a blank line, error type and message, a dashed divider, numbered source line, and file path. Script errors exit 2: `NameError` is an unknown name, `TypeError` an incompatible type, `SyntaxError` invalid or incomplete source, and `RuntimeError` a failure during execution.
 
-## Runnable example
+Each example is a file in `examples/`; `.expected` captures stderr with its path replaced by `<exemples_path>`. Run one from the repo root with `valtc --file DOCs/V1.0.0/Tutorials/examples/09-undefined-variable.vlt`.
+
+A missing file is a CLI error: the interpreter never starts. Success exits 0.
+
+## Example 1: undefined variable
 
 ```vlt
 CALL println value<int>:GET missing END
 ```
 
-**Expected output** (standard output):
+**Expected output — Standard output:** *(empty)*
+
+**Expected output — Standard error:**
 ```text
-ERROR: NameError: 'missing' is not defined
-EXIT: 2
+
+NameError: 'missing' is not defined
+------------------------------------------
+1-|  CALL println value<int>:GET missing END
+
+------------------------------------------
+Unknown variable
+
+File: <exemples_path>/09-undefined-variable.vlt
+
 ```
 
-**Run it:** Run `valtc --file errors.vlt`; the command returns exit code 2 and prints the diagnostic on standard error.
+**Exit code:**
+```text
+2
+```
+
+**What each line does**
+
+- The source asks `GET` to read a variable named `missing`, which was never declared.
+- The CLI reports a `NameError`; declare the variable before reading it, or correct the name.
+
+## Example 2: incompatible type
+
+```vlt
+SET i<int> = "55"
+```
+
+**Expected output — Standard output:** *(empty)*
+
+**Expected output — Standard error:**
+```text
+
+TypeError: expected 'int', got 'str'
+------------------------------------------
+1-|  SET i<int> = "55"
+
+File: <exemples_path>/09-wrong-type.vlt
+
+```
+
+**Exit code:**
+```text
+2
+```
+
+**What each line does**
+
+- The declaration requires an integer but supplies a string literal.
+- Use an integer literal such as `55`, or declare `i<str>` if the value is text.
+
+## Example 3: missing END
+
+```vlt
+IF True THEN
+    CALL println value<str>:"inside" END
+```
+
+**Expected output — Standard output:** *(empty)*
+
+**Expected output — Standard error:**
+```text
+
+SyntaxError: unexpected token '(end of code!)'
+------------------------------------------
+2-|      CALL println value<str>:"inside" END
+
+------------------------------------------
+Expected `END` to close the IF statement.
+
+File: <exemples_path>/09-missing-end.vlt
+
+```
+
+**Exit code:**
+```text
+2
+```
+
+**What each line does**
+
+- Line 1 opens an `IF` block.
+- Line 2 closes the `println` call, but not the `IF`; add another `END` on a new line.
+
+## Example 4: division by zero
+
+```vlt
+SET result<float> = 1 / 0
+```
+
+**Expected output — Standard output:** *(empty)*
+
+**Expected output — Standard error:**
+```text
+
+RuntimeError: division by zero
+------------------------------------------
+1-|  SET result<float> = 1 / 0
+
+File: <exemples_path>/09-division-by-zero.vlt
+
+```
+
+**Exit code:**
+```text
+2
+```
+
+**What each line does**
+
+- The expression divides one by zero while the program runs.
+- Check that the divisor is nonzero before dividing.
+
+## Wrong-file CLI example
+
+Command: `valtc --file missing.vlt`
+
+**Standard output:** *(empty)*
+
+**Standard error:**
+```text
+Cannot open file: "<absolute normalized path>"
+```
+
+**Exit code:** `3`
+
+**What each part means**
+
+- `--file missing.vlt` asks `valtc` to open a source file.
+- The CLI fails before parsing; correct the path. Script diagnostics use exit code 2.
 
 ## Common mistakes
 
-- If the CLI says it cannot open a file, that is a file path problem (exit code 3), not a script error.
-- Check the named line first, then look for an earlier declaration or a missing `GET`.
+- Looking for a script diagnostic on standard output; the CLI writes it to standard error.
+- Treating exit code 3 as a source error; it means the CLI could not open the requested file.
 
 ## Next lesson
 
-[10 Short Circuit](10-short-circuit.md)
+[Short-circuit logic and known limitations](10-short-circuit.md)
 
 ## Going deeper (optional)
 
-[Full reference: errors.md](../Language-references/errors.md)
+[Errors reference](../Language-references/errors.md)
