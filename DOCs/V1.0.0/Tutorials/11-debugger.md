@@ -12,7 +12,7 @@ Lesson 01, or familiarity with running a file from a terminal.
 
 ## How it works
 
-Use `valtc --debug --break FILE:LINE --file FILE` to enable the interactive debugger and register a one-based source line. The `--break` path must exactly match the path string passed to `--file`; use the same spelling in both places. Breakpoints on empty lines, comments, and block `END` lines never trigger because those lines have no executable runtime event.
+Use `valtc --debug --break FILE:LINE --file FILE` to enable the interactive debugger and register a one-based source line. You can give a relative or absolute path; ValtCommand converts the breakpoint and source paths to absolute paths and lexically normalizes them before matching. For example, `trace.vlt`, `./trace.vlt`, and the absolute path match when they identify the same file. Breakpoints on empty lines, comments, and block `END` lines never trigger because those lines have no executable runtime event.
 
 At a stop, the default prompt is `> `. Enter `c` or `continue` to continue; `n` or `nextl` to stop at the next executable line; or `e` or `exit` to end the process. `sv` / `show vars` displays variables, `sf` / `show functions` displays functions, and `sc` / `show scope info` displays scope details, then returns to the prompt. The prompt waits for another command. The characters you type are terminal input and are not part of standard output.
 
@@ -117,7 +117,7 @@ $ valtc --debug --break loop-inspect.vlt:5 --file loop-inspect.vlt
 
 ## Common mistakes
 
-- The file path in `--break` must be spelled exactly like the path in `--file`.
+- The paths in `--break` and `--file` must identify the same file; they do not need identical spelling because ValtCommand normalizes them before matching.
 - `--break` needs `--debug` to pause execution.
 - Empty lines, comments, and `END` lines do not trigger breakpoints.
 

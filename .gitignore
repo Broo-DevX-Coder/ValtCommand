@@ -21,6 +21,7 @@
 # helper files
 # ==========================
 **/AI
+**/*-Report-AR.md
 
 # ==========================
 # CMake generated files
