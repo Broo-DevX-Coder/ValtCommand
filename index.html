@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ValtCommand Documentation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='15%25' y1='15%25' x2='85%25' y2='85%25'%3E%3Cstop offset='0%25' stop-color='%239BE15D'/%3E%3Cstop offset='50%25' stop-color='%234FD1C5'/%3E%3Cstop offset='100%25' stop-color='%2319C2D8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%230E1117'/%3E%3Cpath d='M 412 184 V 156 A 56 56 0 0 0 356 100 H 156 A 56 56 0 0 0 100 156 V 356 A 56 56 0 0 0 156 412 H 356 A 56 56 0 0 0 412 356 V 328' fill='none' stroke='url(%23g)' stroke-width='44' stroke-linecap='round'/%3E%3Cpath d='M 192 212 L 244 256 L 192 300' fill='none' stroke='%23FFFFFF' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='272' y1='300' x2='326' y2='300' stroke='%23FFFFFF' stroke-width='34' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Bootstrap 5.3 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <!-- ValtCommand Theme & Layout -->
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+</head>
+<body>
+  <!-- Sticky Top Navbar -->
+  <header class="navbar navbar-expand-lg sticky-top vc-navbar">
+    <div class="container-xxl px-3 px-lg-4">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center gap-2 vc-brand" href="#/">
+        <svg class="vc-nav-logo" viewBox="0 0 512 512" width="32" height="32" aria-hidden="true">
+          <defs>
+            <linearGradient id="vcNavGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+              <stop offset="0%" stop-color="#9BE15D" />
+              <stop offset="50%" stop-color="#4FD1C5" />
+              <stop offset="100%" stop-color="#19C2D8" />
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="#0E1117" stroke="rgba(255,255,255,0.08)" stroke-width="10" />
+          <path d="M 412 184 V 156 A 56 56 0 0 0 356 100 H 156 A 56 56 0 0 0 100 156 V 356 A 56 56 0 0 0 156 412 H 356 A 56 56 0 0 0 412 356 V 328"
+                fill="none" stroke="url(#vcNavGrad)" stroke-width="44" stroke-linecap="round" />
+          <path d="M 192 212 L 244 256 L 192 300"
+                fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="272" y1="300" x2="326" y2="300"
+                stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" />
+        </svg>
+        <span class="fw-bold tracking-tight" id="navProjectName">ValtCommand</span>
+      </a>
+
+      <!-- Mobile Sidebar & Nav Controls -->
+      <div class="d-flex align-items-center gap-2 d-lg-none">
+        <button class="btn btn-sm vc-icon-btn" id="mobileSearchBtn" type="button" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+        <button class="btn btn-sm vc-icon-btn d-none" id="mobileSidebarToggle" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#docsSidebarOffcanvas" aria-controls="docsSidebarOffcanvas"
+                aria-label="Toggle documentation menu">
+          <i class="bi bi-layout-sidebar"></i>
+        </button>
+        <button class="navbar-toggler vc-icon-btn" type="button" data-bs-toggle="collapse"
+                data-bs-target="#vcTopNavCollapse" aria-controls="vcTopNavCollapse" aria-expanded="false"
+                aria-label="Toggle navigation">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+
+      <!-- Collapsible Nav Items -->
+      <div class="collapse navbar-collapse" id="vcTopNavCollapse">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link vc-nav-link" data-nav="home" href="#/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link vc-nav-link" data-nav="docs" id="navDocsLink" href="#/1.0.0/Tutorials/README.md">Docs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link vc-nav-link" data-nav="installation" href="#/installation">Installation</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link vc-nav-link" data-nav="roadmap" href="#/roadmap">Roadmap</a>
+          </li>
+        </ul>
+
+        <!-- Right Toolbar: Search, Version Selector, Theme Toggle -->
+        <div class="d-flex flex-wrap align-items-center gap-2 pt-2 pt-lg-0">
+          <button type="button" class="btn vc-search-trigger d-flex align-items-center justify-content-between gap-3" id="openSearchModalBtn">
+            <span class="d-flex align-items-center gap-2">
+              <i class="bi bi-search text-secondary"></i>
+              <span>Search docs...</span>
+            </span>
+            <kbd class="vc-kbd">Ctrl K</kbd>
+          </button>
+
+          <div class="dropdown">
+            <button class="btn btn-sm vc-version-btn dropdown-toggle" type="button" id="versionDropdownBtn"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+              v1.0.0
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end vc-dropdown" id="versionDropdownMenu"></ul>
+          </div>
+
+          <button type="button" class="btn btn-sm vc-icon-btn" id="themeToggleBtn" title="Toggle color theme" aria-label="Toggle color theme">
+            <i class="bi bi-moon-stars-fill" id="themeToggleIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Config / Network Notice Banner -->
+  <div id="globalAlertBanner" class="container-xxl px-3 px-lg-4 mt-3 d-none"></div>
+
+  <!-- Standalone Page Container (Home, Installation, Roadmap) -->
+  <main id="standaloneContainer" class="vc-main-standalone"></main>
+
+  <!-- 3-Column Documentation Layout Container -->
+  <div id="docsContainer" class="container-xxl px-3 px-lg-4 vc-docs-wrapper d-none">
+    <div class="vc-docs-grid">
+      <!-- Left Sidebar (Desktop Sticky + Mobile Offcanvas) -->
+      <aside class="vc-sidebar-col">
+        <div class="offcanvas-lg offcanvas-start vc-sidebar-offcanvas" tabindex="-1" id="docsSidebarOffcanvas" aria-labelledby="docsSidebarLabel">
+          <div class="offcanvas-header border-bottom border-secondary-subtle d-lg-none">
+            <h6 class="offcanvas-title fw-bold" id="docsSidebarLabel">Documentation</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docsSidebarOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body p-0">
+            <nav id="docsSidebarNav" class="vc-sidebar-nav w-100" aria-label="Documentation navigation"></nav>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Content Area -->
+      <main class="vc-content-col min-w-0">
+        <article id="docsArticle" class="vc-article"></article>
+      </main>
+
+      <!-- Right Sidebar ("On this page" TOC) -->
+      <aside class="vc-toc-col d-none d-xl-block">
+        <div class="vc-toc-sticky">
+          <div class="vc-toc-title">On this page</div>
+          <nav id="docsTocNav" class="vc-toc-nav" aria-label="Table of contents"></nav>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="vc-footer mt-auto py-4">
+    <div class="container-xxl px-3 px-lg-4 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+      <div class="d-flex align-items-center gap-2">
+        <span class="vc-gradient-text fw-semibold">ValtCommand</span>
+        <span class="text-secondary">&bull;</span>
+        <span class="text-secondary" id="footerVersionText">Documentation</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="#/" class="vc-footer-link">Home</a>
+        <a href="#/installation" class="vc-footer-link">Installation</a>
+        <a href="#/roadmap" class="vc-footer-link">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ctrl + K Search Modal -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable vc-search-dialog">
+      <div class="modal-content vc-search-modal">
+        <div class="modal-header border-bottom vc-search-header">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-0 text-secondary ps-1">
+              <i class="bi bi-search fs-5"></i>
+            </span>
+            <input type="text" class="form-control bg-transparent border-0 shadow-none vc-search-input"
+                   id="searchInput" placeholder="Search tutorials, references, examples, or grades..." autocomplete="off" />
+            <button type="button" class="btn btn-sm vc-kbd" data-bs-dismiss="modal">ESC</button>
+          </div>
+        </div>
+        <div class="px-3 py-2 border-bottom d-flex flex-wrap align-items-center gap-2 vc-search-filters" id="searchGradeFilters">
+          <span class="small text-secondary me-1">Grade:</span>
+          <button type="button" class="btn btn-xs vc-filter-pill active" data-grade="all">All</button>
+          <button type="button" class="btn btn-xs vc-filter-pill" data-grade="beginner">Beginner</button>
+          <button type="button" class="btn btn-xs vc-filter-pill" data-grade="intermediate">Intermediate</button>
+          <button type="button" class="btn btn-xs vc-filter-pill" data-grade="advanced">Advanced</button>
+        </div>
+        <div class="modal-body p-2" id="searchResultsContainer"></div>
+        <div class="modal-footer py-2 px-3 justify-content-between small text-secondary vc-search-footer">
+          <span><kbd class="vc-kbd">&uarr;</kbd> <kbd class="vc-kbd">&darr;</kbd> to navigate &nbsp; <kbd class="vc-kbd">Enter</kbd> to open</span>
+          <span id="searchCountLabel">0 items</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Application Entry Point -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

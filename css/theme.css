@@ -1,0 +1,182 @@
+/* ==========================================================================
+   ValtCommand Theme Tokens (Extracted from App Icon Palette)
+   ========================================================================== */
+
+:root {
+  /* Core Brand Accent Colors */
+  --vc-lime: #9BE15D;
+  --vc-mint: #4FD1C5;
+  --vc-cyan: #19C2D8;
+  --vc-gradient: linear-gradient(135deg, #9BE15D 0%, #4FD1C5 50%, #19C2D8 100%);
+  --vc-gradient-subtle: linear-gradient(135deg, rgba(155, 225, 93, 0.14) 0%, rgba(25, 194, 216, 0.14) 100%);
+  --vc-glow: 0 0 24px rgba(155, 225, 93, 0.18), 0 0 48px rgba(25, 194, 216, 0.12);
+
+  /* Typography */
+  --vc-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --vc-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Grade Badge Colors */
+  --vc-grade-beginner-bg: rgba(155, 225, 93, 0.14);
+  --vc-grade-beginner-fg: #9BE15D;
+  --vc-grade-beginner-border: rgba(155, 225, 93, 0.35);
+
+  --vc-grade-intermediate-bg: rgba(25, 194, 216, 0.14);
+  --vc-grade-intermediate-fg: #19C2D8;
+  --vc-grade-intermediate-border: rgba(25, 194, 216, 0.35);
+
+  --vc-grade-advanced-bg: rgba(245, 158, 11, 0.14);
+  --vc-grade-advanced-fg: #FBBF24;
+  --vc-grade-advanced-border: rgba(245, 158, 11, 0.35);
+}
+
+/* Dark Mode (Default — Deep Obsidian Terminal) */
+[data-bs-theme="dark"] {
+  --vc-bg: #0E1117;
+  --vc-surface: #161B22;
+  --vc-surface-elevated: #1C222B;
+  --vc-code-bg: #1F2630;
+  --vc-code-header: #181E26;
+  --vc-border: #262E3A;
+  --vc-border-strong: #323D4D;
+
+  --vc-text: #E6EDF3;
+  --vc-text-muted: #8B949E;
+  --vc-text-subtle: #6E7681;
+  --vc-link: #38D3E8;
+  --vc-link-hover: #9BE15D;
+
+  --vc-nav-bg: rgba(14, 17, 23, 0.88);
+  --vc-active-bg: rgba(155, 225, 93, 0.12);
+  --vc-active-border: #9BE15D;
+
+  --bs-body-bg: #0E1117;
+  --bs-body-color: #E6EDF3;
+  --bs-border-color: #262E3A;
+}
+
+/* Light Mode */
+[data-bs-theme="light"] {
+  --vc-bg: #F8FAFC;
+  --vc-surface: #FFFFFF;
+  --vc-surface-elevated: #F1F5F9;
+  --vc-code-bg: #F4F7FA;
+  --vc-code-header: #E9EFF5;
+  --vc-border: #DCE3EC;
+  --vc-border-strong: #C5D0DE;
+
+  --vc-text: #0F172A;
+  --vc-text-muted: #475569;
+  --vc-text-subtle: #64748B;
+  --vc-link: #0284C7;
+  --vc-link-hover: #0D9488;
+
+  --vc-nav-bg: rgba(248, 250, 252, 0.9);
+  --vc-active-bg: rgba(25, 194, 216, 0.12);
+  --vc-active-border: #19C2D8;
+
+  --vc-grade-beginner-bg: rgba(77, 158, 18, 0.12);
+  --vc-grade-beginner-fg: #3B7E0B;
+  --vc-grade-beginner-border: rgba(77, 158, 18, 0.3);
+
+  --vc-grade-intermediate-bg: rgba(14, 148, 168, 0.12);
+  --vc-grade-intermediate-fg: #0B7A8C;
+  --vc-grade-intermediate-border: rgba(14, 148, 168, 0.3);
+
+  --vc-grade-advanced-bg: rgba(180, 83, 9, 0.12);
+  --vc-grade-advanced-fg: #B45309;
+  --vc-grade-advanced-border: rgba(180, 83, 9, 0.3);
+
+  --bs-body-bg: #F8FAFC;
+  --bs-body-color: #0F172A;
+  --bs-border-color: #DCE3EC;
+}
+
+/* Base Elements */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--vc-font-sans);
+  background-color: var(--vc-bg);
+  color: var(--vc-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+code, pre, kbd, .font-monospace {
+  font-family: var(--vc-font-mono);
+}
+
+/* Signature Gradient Helpers */
+.vc-gradient-text {
+  background: var(--vc-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vc-btn-gradient {
+  background: var(--vc-gradient);
+  color: #0E1117 !important;
+  font-weight: 700;
+  border: none;
+  box-shadow: var(--vc-glow);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vc-btn-gradient:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(155, 225, 93, 0.28), 0 0 56px rgba(25, 194, 216, 0.18);
+}
+
+.vc-btn-outline {
+  background-color: var(--vc-surface);
+  color: var(--vc-text);
+  border: 1px solid var(--vc-border-strong);
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.vc-btn-outline:hover {
+  border-color: var(--vc-cyan);
+  background-color: var(--vc-surface-elevated);
+  color: var(--vc-text);
+}
+
+/* Grade Badges */
+.vc-grade-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  line-height: 1.2;
+}
+
+.vc-grade-beginner {
+  background: var(--vc-grade-beginner-bg);
+  color: var(--vc-grade-beginner-fg);
+  border-color: var(--vc-grade-beginner-border);
+}
+
+.vc-grade-intermediate {
+  background: var(--vc-grade-intermediate-bg);
+  color: var(--vc-grade-intermediate-fg);
+  border-color: var(--vc-grade-intermediate-border);
+}
+
+.vc-grade-advanced {
+  background: var(--vc-grade-advanced-bg);
+  color: var(--vc-grade-advanced-fg);
+  border-color: var(--vc-grade-advanced-border);
+}
