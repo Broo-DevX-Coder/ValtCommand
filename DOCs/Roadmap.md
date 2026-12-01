@@ -150,8 +150,8 @@
 - ✅ Expose tracker callbacks, event retrieval, breakpoint management, stop callbacks, output streams, and stepping controls through the Runtime API
 - ✅ Include source file, line, and active scope in AST runtime events
 - ✅ Support file-specific breakpoints and temporary next-line breakpoints
-- Performance Metrics
-- Better Diagnostics
+- ✅ Performance Metrics
+- ✅ Better Diagnostics
 
 ### Final fixes
 
@@ -162,16 +162,23 @@
 - ✅ Runtime debugger, event tracker, breakpoint, and inspector guide (`DOCs/DevTools/Runtime_Debugger_and_Inspectors.md`)
 - ✅ Language Reference
 - ✅ Standard Library Documentation (all built-in functions and mathematical constants)
-- Create CLI tool and its DOCs 
-- Embedding Guide
-- Examples & Tutorials
+- ✅ Create CLI tool and its DOCs 
+- ✅ Embedding Guide
+- ✅ Examples & Tutorials
 
 ---
 
 ## v1.0
 
-- Stable API
-- Complete Documentation
-- Performance Optimizations
+- ✅ Website
+- ✅ Stable API
 - Production-Ready Release
-- Long-Term Compatibility
+    - ✅ zip / tar.gz (all systems)
+    - linux versions
+    - macos version
+    - windows version (installer)
+- Complete Documentation
+    - ✅ All Language Documentations
+    - Installation
+    - Better roadmap page in website
+    - General README
