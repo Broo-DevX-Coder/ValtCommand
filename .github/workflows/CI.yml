@@ -4,17 +4,27 @@ on:
   push:
     branches: [ main ]
     tags: [ "V*" ]
-    
+
   pull_request:
     branches: [ main ]
 
 jobs:
 
   # ================================================================================================
-  # Build and test on Linux
+  # Build and test on Linux (x86_64 and arm64)
   # ================================================================================================
   Linux-build-and-test:
-    runs-on: ubuntu-latest
+    name: Linux-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-latest
+            arch: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
 
     env:
       LTS_VERSION: ${{ vars.LTS_VERSION }}
@@ -31,8 +41,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .ccache
-          key: ${{ runner.os }}-ccache-${{ github.run_id }}
-          restore-keys: ${{ runner.os }}-ccache-
+          key: ${{ runner.os }}-${{ runner.arch }}-ccache-${{ github.run_id }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-ccache-
 
       # Install libraries & ccache
       - name: Install needed libraries
@@ -61,15 +71,15 @@ jobs:
 
       # Create packages with CPack
       - name: CPack create
-        run: | 
-          cd build/release 
+        run: |
+          cd build/release
           cpack -C Release
-      
+
       # Upload artifacts
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
-        with: 
-          name: package-${{ runner.os }}
+        with:
+          name: package-${{ runner.os }}-${{ runner.arch }}
           path: |
             build/release/*.tar.gz
             build/release/*.zip
@@ -81,10 +91,26 @@ jobs:
 
 
   # ================================================================================================
-  # Build and test on Windows
+  # Build and test on Windows (x64 and ARM64)
   # ================================================================================================
   Windows-build-and-test:
-    runs-on: windows-latest
+    name: Windows-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    # The ARM64 job is experimental: if it fails, it does not block the release
+    continue-on-error: ${{ matrix.experimental }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            arch: x64
+            msvc_arch: x64
+            experimental: false
+          - runner: windows-11-arm
+            arch: arm64
+            msvc_arch: arm64
+            experimental: true
 
     env:
       LTS_VERSION: ${{ vars.LTS_VERSION }}
@@ -94,21 +120,23 @@ jobs:
     steps:
       - name: Get repository
         uses: actions/checkout@v4
- 
+
       - name: Get ccache
         uses: actions/cache@v4
         with:
           path: .ccache
-          key: ${{ runner.os }}-ccache-${{ github.run_id }}
-          restore-keys: ${{ runner.os }}-ccache-
+          key: ${{ runner.os }}-${{ runner.arch }}-ccache-${{ github.run_id }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-ccache-
 
       - name: Install dependencies & ccache
         run: |
           $ErrorActionPreference = "Stop"
           choco install ccache nsis -y --no-progress
-      
+
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: ${{ matrix.msvc_arch }}
 
       - name: Compile code
         run: |
@@ -153,15 +181,15 @@ jobs:
 
       # Create packages with CPack
       - name: CPack create
-        run: | 
-          cd build/release 
+        run: |
+          cd build/release
           cpack -C Release
 
       # Upload artifacts
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
-        with: 
-          name: package-${{ runner.os }}
+        with:
+          name: package-${{ runner.os }}-${{ runner.arch }}
           path: |
             build/release/*.tar.gz
             build/release/*.zip
@@ -173,10 +201,20 @@ jobs:
 
 
   # ================================================================================================
-  # Build and test on macOS
+  # Build and test on macOS (arm64 and x86_64)
   # ================================================================================================
   MacOS-build-and-test:
-    runs-on: macos-latest
+    name: macOS-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
 
     env:
       LTS_VERSION: ${{ vars.LTS_VERSION }}
@@ -195,8 +233,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .ccache
-          key: ${{ runner.os }}-ccache-${{ github.run_id }}
-          restore-keys: ${{ runner.os }}-ccache-
+          key: ${{ runner.os }}-${{ runner.arch }}-ccache-${{ github.run_id }}
+          restore-keys: ${{ runner.os }}-${{ runner.arch }}-ccache-
 
       # Install libraries & ccache
       - name: Install needed libraries
@@ -226,15 +264,15 @@ jobs:
 
       # Create packages with CPack
       - name: CPack create
-        run: | 
-          cd build/release 
+        run: |
+          cd build/release
           cpack -C Release
 
       # Upload artifacts
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
-        with: 
-          name: package-${{ runner.os }}
+        with:
+          name: package-${{ runner.os }}-${{ runner.arch }}
           path: |
             build/release/*.tar.gz
             build/release/*.zip
@@ -249,7 +287,7 @@ jobs:
   # Create GitHub Release
   # ================================================================================================
   release:
-    needs: 
+    needs:
       - Linux-build-and-test
       - Windows-build-and-test
       - MacOS-build-and-test
@@ -269,11 +307,17 @@ jobs:
           path: dist
           merge-multiple: true
 
+      # Create the checksums file for all packages
+      - name: Create SHA256SUMS
+        run: |
+          cd dist
+          sha256sum * > ../SHA256SUMS.txt
+
       # Create the GitHub Release
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/* \
+          gh release create "${GITHUB_REF_NAME}" dist/* SHA256SUMS.txt \
             --title "ValtCommand ${GITHUB_REF_NAME}" \
             --notes-file DOCs/RELEASE_NOTES.md
