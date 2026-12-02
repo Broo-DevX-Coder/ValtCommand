@@ -1,0 +1,7 @@
+
+RuntimeError: division by zero
+------------------------------------------
+1-|  SET result<float> = 1 / 0
+
+File: <exemples_path>/09-division-by-zero.vlt
+

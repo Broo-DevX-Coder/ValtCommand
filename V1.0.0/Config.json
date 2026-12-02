@@ -1,0 +1,2435 @@
+{
+    "version": {
+        "name": "1.0.0",
+        "major": 1,
+        "minor": 0,
+        "patch": 0
+    },
+    "description": "The first stable and complete version of the language",
+    "textmate": {
+        "path": "../TextMates/V1.0.json",
+        "scopeName": "source.valtcommand",
+        "fileTypes": [
+            "vlt"
+        ]
+    },
+    "parts": {
+        "Tutorials": {
+            "type": "folder",
+            "path": "Tutorials",
+            "num": 1,
+            "grade": "beginner",
+            "description": "Step-by-step lessons covering ValtCommand basics, CLI usage, C++ embedding, and projects",
+            "last_update_version": "1.0.0",
+            "category": "TUTORIALS",
+            "parts": {
+                "README.md": {
+                    "type": "file",
+                    "path": "README.md",
+                    "num": 0,
+                    "grade": "beginner",
+                    "description": "Tutorials table of contents, requirements, and reading paths"
+                },
+                "01-first-script.md": {
+                    "type": "file",
+                    "path": "01-first-script.md",
+                    "num": 1,
+                    "grade": "beginner",
+                    "description": "Lesson 1: Run your first script with valtc"
+                },
+                "02-values-and-types.md": {
+                    "type": "file",
+                    "path": "02-values-and-types.md",
+                    "num": 2,
+                    "grade": "beginner",
+                    "description": "Lesson 2: Values and data types"
+                },
+                "03-variables.md": {
+                    "type": "file",
+                    "path": "03-variables.md",
+                    "num": 3,
+                    "grade": "beginner",
+                    "description": "Lesson 3: Variables with SET and GET"
+                },
+                "04-operators.md": {
+                    "type": "file",
+                    "path": "04-operators.md",
+                    "num": 4,
+                    "grade": "beginner",
+                    "description": "Lesson 4: Operators and precedence"
+                },
+                "05-conditions.md": {
+                    "type": "file",
+                    "path": "05-conditions.md",
+                    "num": 5,
+                    "grade": "beginner",
+                    "description": "Lesson 5: Conditions with IF and ELSE"
+                },
+                "06-loops.md": {
+                    "type": "file",
+                    "path": "06-loops.md",
+                    "num": 6,
+                    "grade": "beginner",
+                    "description": "Lesson 6: Repeat work with loops"
+                },
+                "07-functions.md": {
+                    "type": "file",
+                    "path": "07-functions.md",
+                    "num": 7,
+                    "grade": "beginner",
+                    "description": "Lesson 7: Write and call functions"
+                },
+                "08-built-in-functions.md": {
+                    "type": "file",
+                    "path": "08-built-in-functions.md",
+                    "num": 8,
+                    "grade": "intermediate",
+                    "description": "Lesson 8: Using built-in standard library functions"
+                },
+                "09-error-messages.md": {
+                    "type": "file",
+                    "path": "09-error-messages.md",
+                    "num": 9,
+                    "grade": "intermediate",
+                    "description": "Lesson 9: Reading and diagnosing error messages"
+                },
+                "10-short-circuit.md": {
+                    "type": "file",
+                    "path": "10-short-circuit.md",
+                    "num": 10,
+                    "grade": "intermediate",
+                    "description": "Lesson 10: Short-circuit logic and known limitations"
+                },
+                "11-debugger.md": {
+                    "type": "file",
+                    "path": "11-debugger.md",
+                    "num": 11,
+                    "grade": "intermediate",
+                    "description": "Lesson 11: Debugger breakpoints and tracing"
+                },
+                "12-cli-options.md": {
+                    "type": "file",
+                    "path": "12-cli-options.md",
+                    "num": 12,
+                    "grade": "intermediate",
+                    "description": "Lesson 12: Command-line options in valtc"
+                },
+                "13-cpp-run.md": {
+                    "type": "file",
+                    "path": "13-cpp-run.md",
+                    "num": 13,
+                    "grade": "advanced",
+                    "description": "Lesson 13: C++ embedding - run ValtCommand"
+                },
+                "14-native-functions.md": {
+                    "type": "file",
+                    "path": "14-native-functions.md",
+                    "num": 14,
+                    "grade": "advanced",
+                    "description": "Lesson 14: C++ embedding - native functions"
+                },
+                "15-host-debugger.md": {
+                    "type": "file",
+                    "path": "15-host-debugger.md",
+                    "num": 15,
+                    "grade": "advanced",
+                    "description": "Lesson 15: C++ embedding - host results and debugger"
+                },
+                "projects": {
+                    "type": "folder",
+                    "path": "projects",
+                    "num": 16,
+                    "grade": "intermediate",
+                    "description": "Final hands-on projects for CLI and C++ embedding",
+                    "parts": {
+                        "project-a.md": {
+                            "type": "file",
+                            "path": "project-a.md",
+                            "num": 1,
+                            "grade": "beginner",
+                            "description": "Project A guide: command-line score helper in ValtCommand"
+                        },
+                        "project-b.md": {
+                            "type": "file",
+                            "path": "project-b.md",
+                            "num": 2,
+                            "grade": "advanced",
+                            "description": "Project B guide: embedding the score helper in a C++ host application"
+                        },
+                        "project-b.cpp": {
+                            "type": "file",
+                            "path": "project-b.cpp",
+                            "num": 3,
+                            "grade": "advanced",
+                            "description": "C++ host source code for Project B"
+                        }
+                    }
+                },
+                "examples": {
+                    "type": "folder",
+                    "path": "examples",
+                    "num": 17,
+                    "grade": "beginner",
+                    "description": "Tutorial .vlt, .expected, and C++ example source files",
+                    "parts": {
+                        "01-first-script.vlt": {
+                            "type": "file",
+                            "path": "01-first-script.vlt",
+                            "num": 1,
+                            "grade": "beginner",
+                            "description": "ValtCommand script for tutorial example: 01 first script"
+                        },
+                        "01-first-script.expected": {
+                            "type": "file",
+                            "path": "01-first-script.expected",
+                            "num": 2,
+                            "grade": "beginner",
+                            "description": "Expected output for tutorial example: 01 first script"
+                        },
+                        "02-values-and-types.vlt": {
+                            "type": "file",
+                            "path": "02-values-and-types.vlt",
+                            "num": 3,
+                            "grade": "beginner",
+                            "description": "ValtCommand script for tutorial example: 02 values and types"
+                        },
+                        "02-values-and-types.expected": {
+                            "type": "file",
+                            "path": "02-values-and-types.expected",
+                            "num": 4,
+                            "grade": "beginner",
+                            "description": "Expected output for tutorial example: 02 values and types"
+                        },
+                        "03-variables.vlt": {
+                            "type": "file",
+                            "path": "03-variables.vlt",
+                            "num": 5,
+                            "grade": "beginner",
+                            "description": "ValtCommand script for tutorial example: 03 variables"
+                        },
+                        "03-variables.expected": {
+                            "type": "file",
+                            "path": "03-variables.expected",
+                            "num": 6,
+                            "grade": "beginner",
+                            "description": "Expected output for tutorial example: 03 variables"
+                        },
+                        "04-operators.vlt": {
+                            "type": "file",
+                            "path": "04-operators.vlt",
+                            "num": 7,
+                            "grade": "beginner",
+                            "description": "ValtCommand script for tutorial example: 04 operators"
+                        },
+                        "04-operators.expected": {
+                            "type": "file",
+                            "path": "04-operators.expected",
+                            "num": 8,
+                            "grade": "beginner",
+                            "description": "Expected output for tutorial example: 04 operators"
+                        },
+                        "05-conditions.vlt": {
+                            "type": "file",
+                            "path": "05-conditions.vlt",
+                            "num": 9,
+                            "grade": "beginner",
+                            "description": "ValtCommand script for tutorial example: 05 conditions"
+                        },
+                        "05-conditions.expected": {
+                            "type": "file",
+                            "path": "05-conditions.expected",
+                            "num": 10,
+                            "grade": "beginner",
+                            "description": "Expected output for tutorial example: 05 conditions"
+                        },
+                        "06-loops.vlt": {
+                            "type": "file",
+                            "path": "06-loops.vlt",
+                            "num": 11,
+                            "grade": "beginner",
+                            "description": "ValtCommand script for tutorial example: 06 loops"
+                        },
+                        "06-loops.expected": {
+                            "type": "file",
+                            "path": "06-loops.expected",
+                            "num": 12,
+                            "grade": "beginner",
+                            "description": "Expected output for tutorial example: 06 loops"
+                        },
+                        "07-functions.vlt": {
+                            "type": "file",
+                            "path": "07-functions.vlt",
+                            "num": 13,
+                            "grade": "beginner",
+                            "description": "ValtCommand script for tutorial example: 07 functions"
+                        },
+                        "07-functions.expected": {
+                            "type": "file",
+                            "path": "07-functions.expected",
+                            "num": 14,
+                            "grade": "beginner",
+                            "description": "Expected output for tutorial example: 07 functions"
+                        },
+                        "08-built-in-functions.vlt": {
+                            "type": "file",
+                            "path": "08-built-in-functions.vlt",
+                            "num": 15,
+                            "grade": "intermediate",
+                            "description": "ValtCommand script for tutorial example: 08 built in functions"
+                        },
+                        "08-built-in-functions.expected": {
+                            "type": "file",
+                            "path": "08-built-in-functions.expected",
+                            "num": 16,
+                            "grade": "intermediate",
+                            "description": "Expected output for tutorial example: 08 built in functions"
+                        },
+                        "09-division-by-zero.vlt": {
+                            "type": "file",
+                            "path": "09-division-by-zero.vlt",
+                            "num": 17,
+                            "grade": "intermediate",
+                            "description": "ValtCommand script for tutorial example: 09 division by zero"
+                        },
+                        "09-division-by-zero.expected": {
+                            "type": "file",
+                            "path": "09-division-by-zero.expected",
+                            "num": 18,
+                            "grade": "intermediate",
+                            "description": "Expected output for tutorial example: 09 division by zero"
+                        },
+                        "09-missing-end.vlt": {
+                            "type": "file",
+                            "path": "09-missing-end.vlt",
+                            "num": 19,
+                            "grade": "intermediate",
+                            "description": "ValtCommand script for tutorial example: 09 missing end"
+                        },
+                        "09-missing-end.expected": {
+                            "type": "file",
+                            "path": "09-missing-end.expected",
+                            "num": 20,
+                            "grade": "intermediate",
+                            "description": "Expected output for tutorial example: 09 missing end"
+                        },
+                        "09-undefined-variable.vlt": {
+                            "type": "file",
+                            "path": "09-undefined-variable.vlt",
+                            "num": 21,
+                            "grade": "intermediate",
+                            "description": "ValtCommand script for tutorial example: 09 undefined variable"
+                        },
+                        "09-undefined-variable.expected": {
+                            "type": "file",
+                            "path": "09-undefined-variable.expected",
+                            "num": 22,
+                            "grade": "intermediate",
+                            "description": "Expected output for tutorial example: 09 undefined variable"
+                        },
+                        "09-wrong-type.vlt": {
+                            "type": "file",
+                            "path": "09-wrong-type.vlt",
+                            "num": 23,
+                            "grade": "intermediate",
+                            "description": "ValtCommand script for tutorial example: 09 wrong type"
+                        },
+                        "09-wrong-type.expected": {
+                            "type": "file",
+                            "path": "09-wrong-type.expected",
+                            "num": 24,
+                            "grade": "intermediate",
+                            "description": "Expected output for tutorial example: 09 wrong type"
+                        },
+                        "10-short-circuit.vlt": {
+                            "type": "file",
+                            "path": "10-short-circuit.vlt",
+                            "num": 25,
+                            "grade": "intermediate",
+                            "description": "ValtCommand script for tutorial example: 10 short circuit"
+                        },
+                        "10-short-circuit.expected": {
+                            "type": "file",
+                            "path": "10-short-circuit.expected",
+                            "num": 26,
+                            "grade": "intermediate",
+                            "description": "Expected output for tutorial example: 10 short circuit"
+                        },
+                        "11-debugger.vlt": {
+                            "type": "file",
+                            "path": "11-debugger.vlt",
+                            "num": 27,
+                            "grade": "intermediate",
+                            "description": "ValtCommand script for tutorial example: 11 debugger"
+                        },
+                        "11-debugger.expected": {
+                            "type": "file",
+                            "path": "11-debugger.expected",
+                            "num": 28,
+                            "grade": "intermediate",
+                            "description": "Expected output for tutorial example: 11 debugger"
+                        },
+                        "11-debugger-inspect.vlt": {
+                            "type": "file",
+                            "path": "11-debugger-inspect.vlt",
+                            "num": 29,
+                            "grade": "intermediate",
+                            "description": "ValtCommand script for tutorial example: 11 debugger inspect"
+                        },
+                        "11-debugger-inspect.expected": {
+                            "type": "file",
+                            "path": "11-debugger-inspect.expected",
+                            "num": 30,
+                            "grade": "intermediate",
+                            "description": "Expected output for tutorial example: 11 debugger inspect"
+                        },
+                        "12-cli-options.vlt": {
+                            "type": "file",
+                            "path": "12-cli-options.vlt",
+                            "num": 31,
+                            "grade": "intermediate",
+                            "description": "ValtCommand script for tutorial example: 12 cli options"
+                        },
+                        "12-cli-options.expected": {
+                            "type": "file",
+                            "path": "12-cli-options.expected",
+                            "num": 32,
+                            "grade": "intermediate",
+                            "description": "Expected output for tutorial example: 12 cli options"
+                        },
+                        "13-cpp-run.cpp": {
+                            "type": "file",
+                            "path": "13-cpp-run.cpp",
+                            "num": 33,
+                            "grade": "advanced",
+                            "description": "C++ embedding tutorial example: 13 cpp run"
+                        },
+                        "14-native-functions.cpp": {
+                            "type": "file",
+                            "path": "14-native-functions.cpp",
+                            "num": 34,
+                            "grade": "advanced",
+                            "description": "C++ embedding tutorial example: 14 native functions"
+                        },
+                        "15-host-debugger.cpp": {
+                            "type": "file",
+                            "path": "15-host-debugger.cpp",
+                            "num": 35,
+                            "grade": "advanced",
+                            "description": "C++ embedding tutorial example: 15 host debugger"
+                        },
+                        "project-a.vlt": {
+                            "type": "file",
+                            "path": "project-a.vlt",
+                            "num": 36,
+                            "grade": "beginner",
+                            "description": "ValtCommand script for tutorial example: project a"
+                        },
+                        "project-a.expected": {
+                            "type": "file",
+                            "path": "project-a.expected",
+                            "num": 37,
+                            "grade": "beginner",
+                            "description": "Expected output for tutorial example: project a"
+                        }
+                    }
+                },
+                "cpp": {
+                    "type": "folder",
+                    "path": "cpp",
+                    "num": 18,
+                    "grade": "advanced",
+                    "description": "CMake configuration and CTest setup for C++ tutorials",
+                    "parts": {
+                        "CMakeLists.txt": {
+                            "type": "file",
+                            "path": "CMakeLists.txt",
+                            "num": 1,
+                            "grade": "advanced",
+                            "description": "CMake configuration for building and testing C++ tutorial targets"
+                        },
+                        "check-project-b.cmake": {
+                            "type": "file",
+                            "path": "check-project-b.cmake",
+                            "num": 2,
+                            "grade": "advanced",
+                            "description": "CTest verification script for Project B output"
+                        },
+                        "project-b-input.txt": {
+                            "type": "file",
+                            "path": "project-b-input.txt",
+                            "num": 3,
+                            "grade": "advanced",
+                            "description": "Sample stdin input file for Project B"
+                        },
+                        "minimal-consumer": {
+                            "type": "folder",
+                            "path": "minimal-consumer",
+                            "num": 4,
+                            "grade": "advanced",
+                            "description": "Minimal standalone CMake consumer example",
+                            "parts": {
+                                "CMakeLists.txt": {
+                                    "type": "file",
+                                    "path": "CMakeLists.txt",
+                                    "num": 1,
+                                    "grade": "advanced",
+                                    "description": "Minimal CMake consumer project linking against ValtCommand::valtcommand"
+                                }
+                            }
+                        }
+                    }
+                },
+                "run_examples.sh": {
+                    "type": "file",
+                    "path": "run_examples.sh",
+                    "num": 19,
+                    "grade": "intermediate",
+                    "description": "Script to execute and verify tutorial .vlt examples"
+                }
+            }
+        },
+        "CLI Reference": {
+            "type": "file",
+            "path": "cli.md",
+            "num": 2,
+            "grade": "beginner",
+            "description": "Command-line reference for the valtc tool options, flags, and usage",
+            "last_update_version": "1.0.0",
+            "category": "REFERENCES"
+        },
+        "Language References": {
+            "type": "folder",
+            "path": "Language-references",
+            "num": 3,
+            "grade": "intermediate",
+            "description": "Complete reference for ValtCommand syntax, semantics, built-in libraries, and errors",
+            "last_update_version": "1.0.0",
+            "category": "REFERENCES",
+            "parts": {
+                "README.md": {
+                    "type": "file",
+                    "path": "README.md",
+                    "num": 0,
+                    "grade": "beginner",
+                    "description": "Overview and index of the ValtCommand language reference"
+                },
+                "lexical-structure.md": {
+                    "type": "file",
+                    "path": "lexical-structure.md",
+                    "num": 1,
+                    "grade": "beginner",
+                    "description": "Tokens, identifiers, literals, comments, whitespace, and line tracking"
+                },
+                "types-and-values.md": {
+                    "type": "file",
+                    "path": "types-and-values.md",
+                    "num": 2,
+                    "grade": "beginner",
+                    "description": "Source types (int, float, bool, str, void, any) and runtime values"
+                },
+                "variables.md": {
+                    "type": "file",
+                    "path": "variables.md",
+                    "num": 3,
+                    "grade": "beginner",
+                    "description": "Variable declaration, assignment, reading, and scoping rules"
+                },
+                "statements.md": {
+                    "type": "file",
+                    "path": "statements.md",
+                    "num": 4,
+                    "grade": "beginner",
+                    "description": "Statement execution order and control flow structure"
+                },
+                "expressions-and-operators.md": {
+                    "type": "file",
+                    "path": "expressions-and-operators.md",
+                    "num": 5,
+                    "grade": "beginner",
+                    "description": "Expressions, operators, precedence, and evaluation rules"
+                },
+                "functions.md": {
+                    "type": "file",
+                    "path": "functions.md",
+                    "num": 6,
+                    "grade": "beginner",
+                    "description": "Defining and calling user-defined functions"
+                },
+                "loops.md": {
+                    "type": "file",
+                    "path": "loops.md",
+                    "num": 7,
+                    "grade": "beginner",
+                    "description": "WHILE and FOR loop syntax, behavior, and loop control"
+                },
+                "built-in-functions.md": {
+                    "type": "file",
+                    "path": "built-in-functions.md",
+                    "num": 8,
+                    "grade": "intermediate",
+                    "description": "Reference for built-in Format, Math, and STDIO libraries"
+                },
+                "errors.md": {
+                    "type": "file",
+                    "path": "errors.md",
+                    "num": 9,
+                    "grade": "intermediate",
+                    "description": "Error categories, diagnostics, and host error handling"
+                },
+                "grammar.md": {
+                    "type": "file",
+                    "path": "grammar.md",
+                    "num": 10,
+                    "grade": "advanced",
+                    "description": "Language syntax grammar productions and semantic checks"
+                },
+                "tracer-debugger.md": {
+                    "type": "file",
+                    "path": "tracer-debugger.md",
+                    "num": 11,
+                    "grade": "advanced",
+                    "description": "Debugger and tracer event types and CLI logging"
+                },
+                "limitations.md": {
+                    "type": "file",
+                    "path": "limitations.md",
+                    "num": 12,
+                    "grade": "advanced",
+                    "description": "Known language and interpreter limitations"
+                },
+                "examples": {
+                    "type": "folder",
+                    "path": "examples",
+                    "num": 13,
+                    "grade": "intermediate",
+                    "description": "Runnable .vlt example scripts for language reference topics",
+                    "parts": {
+                        "types-any-arithmetic.vlt": {
+                            "type": "file",
+                            "path": "types-any-arithmetic.vlt",
+                            "num": 1,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types any arithmetic"
+                        },
+                        "types-any-bool-to-int.vlt": {
+                            "type": "file",
+                            "path": "types-any-bool-to-int.vlt",
+                            "num": 2,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types any bool to int"
+                        },
+                        "types-any-float-truncation.vlt": {
+                            "type": "file",
+                            "path": "types-any-float-truncation.vlt",
+                            "num": 3,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types any float truncation"
+                        },
+                        "types-any-runtime-string.vlt": {
+                            "type": "file",
+                            "path": "types-any-runtime-string.vlt",
+                            "num": 4,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types any runtime string"
+                        },
+                        "types-any-string-to-float.vlt": {
+                            "type": "file",
+                            "path": "types-any-string-to-float.vlt",
+                            "num": 5,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types any string to float"
+                        },
+                        "types-any-string-to-int.vlt": {
+                            "type": "file",
+                            "path": "types-any-string-to-int.vlt",
+                            "num": 6,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types any string to int"
+                        },
+                        "types-any-void-to-int.vlt": {
+                            "type": "file",
+                            "path": "types-any-void-to-int.vlt",
+                            "num": 7,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types any void to int"
+                        },
+                        "types-any.vlt": {
+                            "type": "file",
+                            "path": "types-any.vlt",
+                            "num": 8,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types any"
+                        },
+                        "types-arithmetic-conversions.vlt": {
+                            "type": "file",
+                            "path": "types-arithmetic-conversions.vlt",
+                            "num": 9,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types arithmetic conversions"
+                        },
+                        "types-assignment-incompatible.vlt": {
+                            "type": "file",
+                            "path": "types-assignment-incompatible.vlt",
+                            "num": 10,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types assignment incompatible"
+                        },
+                        "types-assignment-int-float.vlt": {
+                            "type": "file",
+                            "path": "types-assignment-int-float.vlt",
+                            "num": 11,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types assignment int float"
+                        },
+                        "types-bool-int-equality.vlt": {
+                            "type": "file",
+                            "path": "types-bool-int-equality.vlt",
+                            "num": 12,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types bool int equality"
+                        },
+                        "types-comparisons.vlt": {
+                            "type": "file",
+                            "path": "types-comparisons.vlt",
+                            "num": 13,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types comparisons"
+                        },
+                        "types-constants.vlt": {
+                            "type": "file",
+                            "path": "types-constants.vlt",
+                            "num": 14,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types constants"
+                        },
+                        "types-float-division-zero.vlt": {
+                            "type": "file",
+                            "path": "types-float-division-zero.vlt",
+                            "num": 15,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types float division zero"
+                        },
+                        "types-float-limits.vlt": {
+                            "type": "file",
+                            "path": "types-float-limits.vlt",
+                            "num": 16,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types float limits"
+                        },
+                        "types-float-max-to-int.vlt": {
+                            "type": "file",
+                            "path": "types-float-max-to-int.vlt",
+                            "num": 17,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types float max to int"
+                        },
+                        "types-float-overflow.vlt": {
+                            "type": "file",
+                            "path": "types-float-overflow.vlt",
+                            "num": 18,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types float overflow"
+                        },
+                        "types-float-precision.vlt": {
+                            "type": "file",
+                            "path": "types-float-precision.vlt",
+                            "num": 19,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types float precision"
+                        },
+                        "types-inf-power.vlt": {
+                            "type": "file",
+                            "path": "types-inf-power.vlt",
+                            "num": 20,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types inf power"
+                        },
+                        "types-infinity-to-int.vlt": {
+                            "type": "file",
+                            "path": "types-infinity-to-int.vlt",
+                            "num": 21,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types infinity to int"
+                        },
+                        "types-int-division-zero.vlt": {
+                            "type": "file",
+                            "path": "types-int-division-zero.vlt",
+                            "num": 22,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types int division zero"
+                        },
+                        "types-int-limits.vlt": {
+                            "type": "file",
+                            "path": "types-int-limits.vlt",
+                            "num": 23,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types int limits"
+                        },
+                        "types-int-out-of-range.vlt": {
+                            "type": "file",
+                            "path": "types-int-out-of-range.vlt",
+                            "num": 24,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types int out of range"
+                        },
+                        "types-integer-div-overflow.vlt": {
+                            "type": "file",
+                            "path": "types-integer-div-overflow.vlt",
+                            "num": 25,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types integer div overflow"
+                        },
+                        "types-integer-mod-overflow.vlt": {
+                            "type": "file",
+                            "path": "types-integer-mod-overflow.vlt",
+                            "num": 26,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types integer mod overflow"
+                        },
+                        "types-literals.vlt": {
+                            "type": "file",
+                            "path": "types-literals.vlt",
+                            "num": 27,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types literals"
+                        },
+                        "types-nan-inf-comparisons.vlt": {
+                            "type": "file",
+                            "path": "types-nan-inf-comparisons.vlt",
+                            "num": 28,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types nan inf comparisons"
+                        },
+                        "types-nan-inf-operations.vlt": {
+                            "type": "file",
+                            "path": "types-nan-inf-operations.vlt",
+                            "num": 29,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types nan inf operations"
+                        },
+                        "types-nan-power.vlt": {
+                            "type": "file",
+                            "path": "types-nan-power.vlt",
+                            "num": 30,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types nan power"
+                        },
+                        "types-nonfinite-to-int.vlt": {
+                            "type": "file",
+                            "path": "types-nonfinite-to-int.vlt",
+                            "num": 31,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types nonfinite to int"
+                        },
+                        "types-power-overflow.vlt": {
+                            "type": "file",
+                            "path": "types-power-overflow.vlt",
+                            "num": 32,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types power overflow"
+                        },
+                        "types-string-add.vlt": {
+                            "type": "file",
+                            "path": "types-string-add.vlt",
+                            "num": 33,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types string add"
+                        },
+                        "types-string-int-equality.vlt": {
+                            "type": "file",
+                            "path": "types-string-int-equality.vlt",
+                            "num": 34,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types string int equality"
+                        },
+                        "types-string-order.vlt": {
+                            "type": "file",
+                            "path": "types-string-order.vlt",
+                            "num": 35,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types string order"
+                        },
+                        "types-void.vlt": {
+                            "type": "file",
+                            "path": "types-void.vlt",
+                            "num": 36,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: types void"
+                        },
+                        "variables-assign-user-constant.vlt": {
+                            "type": "file",
+                            "path": "variables-assign-user-constant.vlt",
+                            "num": 37,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables assign user constant"
+                        },
+                        "variables-bare-name.vlt": {
+                            "type": "file",
+                            "path": "variables-bare-name.vlt",
+                            "num": 38,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables bare name"
+                        },
+                        "variables-builtin-redeclaration.vlt": {
+                            "type": "file",
+                            "path": "variables-builtin-redeclaration.vlt",
+                            "num": 39,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables builtin redeclaration"
+                        },
+                        "variables-constant.vlt": {
+                            "type": "file",
+                            "path": "variables-constant.vlt",
+                            "num": 40,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables constant"
+                        },
+                        "variables-declare-reassign.vlt": {
+                            "type": "file",
+                            "path": "variables-declare-reassign.vlt",
+                            "num": 41,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables declare reassign"
+                        },
+                        "variables-function-local-scope.vlt": {
+                            "type": "file",
+                            "path": "variables-function-local-scope.vlt",
+                            "num": 42,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables function local scope"
+                        },
+                        "variables-function-local-visible.vlt": {
+                            "type": "file",
+                            "path": "variables-function-local-visible.vlt",
+                            "num": 43,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables function local visible"
+                        },
+                        "variables-function-outer-assignment.vlt": {
+                            "type": "file",
+                            "path": "variables-function-outer-assignment.vlt",
+                            "num": 44,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables function outer assignment"
+                        },
+                        "variables-if-local-scope.vlt": {
+                            "type": "file",
+                            "path": "variables-if-local-scope.vlt",
+                            "num": 45,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables if local scope"
+                        },
+                        "variables-if-outer-assignment.vlt": {
+                            "type": "file",
+                            "path": "variables-if-outer-assignment.vlt",
+                            "num": 46,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables if outer assignment"
+                        },
+                        "variables-if-shadow.vlt": {
+                            "type": "file",
+                            "path": "variables-if-shadow.vlt",
+                            "num": 47,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables if shadow"
+                        },
+                        "variables-inspect-shadowing.vlt": {
+                            "type": "file",
+                            "path": "variables-inspect-shadowing.vlt",
+                            "num": 48,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables inspect shadowing"
+                        },
+                        "variables-inspect.vlt": {
+                            "type": "file",
+                            "path": "variables-inspect.vlt",
+                            "num": 49,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables inspect"
+                        },
+                        "variables-keyword-name.vlt": {
+                            "type": "file",
+                            "path": "variables-keyword-name.vlt",
+                            "num": 50,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables keyword name"
+                        },
+                        "variables-library-names.vlt": {
+                            "type": "file",
+                            "path": "variables-library-names.vlt",
+                            "num": 51,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables library names"
+                        },
+                        "variables-missing-initializer.vlt": {
+                            "type": "file",
+                            "path": "variables-missing-initializer.vlt",
+                            "num": 52,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables missing initializer"
+                        },
+                        "variables-names.vlt": {
+                            "type": "file",
+                            "path": "variables-names.vlt",
+                            "num": 53,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables names"
+                        },
+                        "variables-pi-assignment.vlt": {
+                            "type": "file",
+                            "path": "variables-pi-assignment.vlt",
+                            "num": 54,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables pi assignment"
+                        },
+                        "variables-redeclaration.vlt": {
+                            "type": "file",
+                            "path": "variables-redeclaration.vlt",
+                            "num": 55,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables redeclaration"
+                        },
+                        "variables-shadow-stdio.vlt": {
+                            "type": "file",
+                            "path": "variables-shadow-stdio.vlt",
+                            "num": 56,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables shadow stdio"
+                        },
+                        "variables-undeclared.vlt": {
+                            "type": "file",
+                            "path": "variables-undeclared.vlt",
+                            "num": 57,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables undeclared"
+                        },
+                        "variables-untyped-declaration.vlt": {
+                            "type": "file",
+                            "path": "variables-untyped-declaration.vlt",
+                            "num": 58,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: variables untyped declaration"
+                        },
+                        "statements-call-alone.vlt": {
+                            "type": "file",
+                            "path": "statements-call-alone.vlt",
+                            "num": 59,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements call alone"
+                        },
+                        "statements-else-if.vlt": {
+                            "type": "file",
+                            "path": "statements-else-if.vlt",
+                            "num": 60,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements else if"
+                        },
+                        "statements-expression-alone.vlt": {
+                            "type": "file",
+                            "path": "statements-expression-alone.vlt",
+                            "num": 61,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements expression alone"
+                        },
+                        "statements-function-in-function.vlt": {
+                            "type": "file",
+                            "path": "statements-function-in-function.vlt",
+                            "num": 62,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements function in function"
+                        },
+                        "statements-function-in-if.vlt": {
+                            "type": "file",
+                            "path": "statements-function-in-if.vlt",
+                            "num": 63,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements function in if"
+                        },
+                        "statements-function-in-loop.vlt": {
+                            "type": "file",
+                            "path": "statements-function-in-loop.vlt",
+                            "num": 64,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements function in loop"
+                        },
+                        "statements-if-condition-error.vlt": {
+                            "type": "file",
+                            "path": "statements-if-condition-error.vlt",
+                            "num": 65,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements if condition error"
+                        },
+                        "statements-if-else.vlt": {
+                            "type": "file",
+                            "path": "statements-if-else.vlt",
+                            "num": 66,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements if else"
+                        },
+                        "statements-if-empty.vlt": {
+                            "type": "file",
+                            "path": "statements-if-empty.vlt",
+                            "num": 67,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements if empty"
+                        },
+                        "statements-if-missing-end.vlt": {
+                            "type": "file",
+                            "path": "statements-if-missing-end.vlt",
+                            "num": 68,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements if missing end"
+                        },
+                        "statements-if-missing-then.vlt": {
+                            "type": "file",
+                            "path": "statements-if-missing-then.vlt",
+                            "num": 69,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements if missing then"
+                        },
+                        "statements-if-nested.vlt": {
+                            "type": "file",
+                            "path": "statements-if-nested.vlt",
+                            "num": 70,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements if nested"
+                        },
+                        "statements-missing-return.vlt": {
+                            "type": "file",
+                            "path": "statements-missing-return.vlt",
+                            "num": 71,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements missing return"
+                        },
+                        "statements-order-comments.vlt": {
+                            "type": "file",
+                            "path": "statements-order-comments.vlt",
+                            "num": 72,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements order comments"
+                        },
+                        "statements-return-in-if.vlt": {
+                            "type": "file",
+                            "path": "statements-return-in-if.vlt",
+                            "num": 73,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements return in if"
+                        },
+                        "statements-return-not-on-all-paths.vlt": {
+                            "type": "file",
+                            "path": "statements-return-not-on-all-paths.vlt",
+                            "num": 74,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements return not on all paths"
+                        },
+                        "statements-return-outside-function.vlt": {
+                            "type": "file",
+                            "path": "statements-return-outside-function.vlt",
+                            "num": 75,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements return outside function"
+                        },
+                        "statements-runtime-error.vlt": {
+                            "type": "file",
+                            "path": "statements-runtime-error.vlt",
+                            "num": 76,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements runtime error"
+                        },
+                        "statements-semantic-before-execution.vlt": {
+                            "type": "file",
+                            "path": "statements-semantic-before-execution.vlt",
+                            "num": 77,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: statements semantic before execution"
+                        },
+                        "logical-short-circuit-evaluated.vlt": {
+                            "type": "file",
+                            "path": "logical-short-circuit-evaluated.vlt",
+                            "num": 78,
+                            "grade": "intermediate",
+                            "description": "Runnable ValtCommand example: logical short circuit evaluated"
+                        },
+                        "logical-short-circuit-skipped.vlt": {
+                            "type": "file",
+                            "path": "logical-short-circuit-skipped.vlt",
+                            "num": 79,
+                            "grade": "intermediate",
+                            "description": "Runnable ValtCommand example: logical short circuit skipped"
+                        },
+                        "loops-break-continue.vlt": {
+                            "type": "file",
+                            "path": "loops-break-continue.vlt",
+                            "num": 80,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops break continue"
+                        },
+                        "loops-break-in-called-function.vlt": {
+                            "type": "file",
+                            "path": "loops-break-in-called-function.vlt",
+                            "num": 81,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops break in called function"
+                        },
+                        "loops-call-function.vlt": {
+                            "type": "file",
+                            "path": "loops-call-function.vlt",
+                            "num": 82,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops call function"
+                        },
+                        "loops-for-condition-error.vlt": {
+                            "type": "file",
+                            "path": "loops-for-condition-error.vlt",
+                            "num": 83,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops for condition error"
+                        },
+                        "loops-for-false-condition.vlt": {
+                            "type": "file",
+                            "path": "loops-for-false-condition.vlt",
+                            "num": 84,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops for false condition"
+                        },
+                        "loops-for-missing-end.vlt": {
+                            "type": "file",
+                            "path": "loops-for-missing-end.vlt",
+                            "num": 85,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops for missing end"
+                        },
+                        "loops-for-order.vlt": {
+                            "type": "file",
+                            "path": "loops-for-order.vlt",
+                            "num": 86,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops for order"
+                        },
+                        "loops-for-variable-after.vlt": {
+                            "type": "file",
+                            "path": "loops-for-variable-after.vlt",
+                            "num": 87,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops for variable after"
+                        },
+                        "loops-in-function.vlt": {
+                            "type": "file",
+                            "path": "loops-in-function.vlt",
+                            "num": 88,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops in function"
+                        },
+                        "loops-iteration-count.vlt": {
+                            "type": "file",
+                            "path": "loops-iteration-count.vlt",
+                            "num": 89,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops iteration count"
+                        },
+                        "loops-missing-end.vlt": {
+                            "type": "file",
+                            "path": "loops-missing-end.vlt",
+                            "num": 90,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops missing end"
+                        },
+                        "loops-nested-control.vlt": {
+                            "type": "file",
+                            "path": "loops-nested-control.vlt",
+                            "num": 91,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops nested control"
+                        },
+                        "loops-scope-shadow.vlt": {
+                            "type": "file",
+                            "path": "loops-scope-shadow.vlt",
+                            "num": 92,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops scope shadow"
+                        },
+                        "loops-while-break-continue.vlt": {
+                            "type": "file",
+                            "path": "loops-while-break-continue.vlt",
+                            "num": 93,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops while break continue"
+                        },
+                        "loops-while-condition-type-error.vlt": {
+                            "type": "file",
+                            "path": "loops-while-condition-type-error.vlt",
+                            "num": 94,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops while condition type error"
+                        },
+                        "loops-while-missing-then.vlt": {
+                            "type": "file",
+                            "path": "loops-while-missing-then.vlt",
+                            "num": 95,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops while missing then"
+                        },
+                        "loops-while-scope-shadow.vlt": {
+                            "type": "file",
+                            "path": "loops-while-scope-shadow.vlt",
+                            "num": 96,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops while scope shadow"
+                        },
+                        "loops-while.vlt": {
+                            "type": "file",
+                            "path": "loops-while.vlt",
+                            "num": 97,
+                            "grade": "beginner",
+                            "description": "Runnable ValtCommand example: loops while"
+                        },
+                        "builtin-format-missing-placeholder.vlt": {
+                            "type": "file",
+                            "path": "builtin-format-missing-placeholder.vlt",
+                            "num": 98,
+                            "grade": "intermediate",
+                            "description": "Runnable ValtCommand example: builtin format missing placeholder"
+                        },
+                        "builtin-format-unmatched-brace.vlt": {
+                            "type": "file",
+                            "path": "builtin-format-unmatched-brace.vlt",
+                            "num": 99,
+                            "grade": "intermediate",
+                            "description": "Runnable ValtCommand example: builtin format unmatched brace"
+                        },
+                        "builtin-return-types.vlt": {
+                            "type": "file",
+                            "path": "builtin-return-types.vlt",
+                            "num": 100,
+                            "grade": "intermediate",
+                            "description": "Runnable ValtCommand example: builtin return types"
+                        },
+                        "errors-division-by-zero.vlt": {
+                            "type": "file",
+                            "path": "errors-division-by-zero.vlt",
+                            "num": 101,
+                            "grade": "intermediate",
+                            "description": "Runnable ValtCommand example: errors division by zero"
+                        },
+                        "errors-incompatible-assignment.vlt": {
+                            "type": "file",
+                            "path": "errors-incompatible-assignment.vlt",
+                            "num": 102,
+                            "grade": "intermediate",
+                            "description": "Runnable ValtCommand example: errors incompatible assignment"
+                        },
+                        "errors-syntax-error.vlt": {
+                            "type": "file",
+                            "path": "errors-syntax-error.vlt",
+                            "num": 103,
+                            "grade": "intermediate",
+                            "description": "Runnable ValtCommand example: errors syntax error"
+                        },
+                        "errors-undefined-function.vlt": {
+                            "type": "file",
+                            "path": "errors-undefined-function.vlt",
+                            "num": 104,
+                            "grade": "intermediate",
+                            "description": "Runnable ValtCommand example: errors undefined function"
+                        },
+                        "limitation-explicit-int-conversion.vlt": {
+                            "type": "file",
+                            "path": "limitation-explicit-int-conversion.vlt",
+                            "num": 105,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation explicit int conversion"
+                        },
+                        "limitation-float-conversion.vlt": {
+                            "type": "file",
+                            "path": "limitation-float-conversion.vlt",
+                            "num": 106,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation float conversion"
+                        },
+                        "limitation-float-to-int-parameter.vlt": {
+                            "type": "file",
+                            "path": "limitation-float-to-int-parameter.vlt",
+                            "num": 107,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation float to int parameter"
+                        },
+                        "limitation-forward-call.vlt": {
+                            "type": "file",
+                            "path": "limitation-forward-call.vlt",
+                            "num": 108,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation forward call"
+                        },
+                        "limitation-import.vlt": {
+                            "type": "file",
+                            "path": "limitation-import.vlt",
+                            "num": 109,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation import"
+                        },
+                        "limitation-int-conversion.vlt": {
+                            "type": "file",
+                            "path": "limitation-int-conversion.vlt",
+                            "num": 110,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation int conversion"
+                        },
+                        "limitation-integer-only-tag.vlt": {
+                            "type": "file",
+                            "path": "limitation-integer-only-tag.vlt",
+                            "num": 111,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation integer only tag"
+                        },
+                        "limitation-mutual-recursion.vlt": {
+                            "type": "file",
+                            "path": "limitation-mutual-recursion.vlt",
+                            "num": 112,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation mutual recursion"
+                        },
+                        "limitation-numeric-tag-conversion.vlt": {
+                            "type": "file",
+                            "path": "limitation-numeric-tag-conversion.vlt",
+                            "num": 113,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation numeric tag conversion"
+                        },
+                        "limitation-self-recursion.vlt": {
+                            "type": "file",
+                            "path": "limitation-self-recursion.vlt",
+                            "num": 114,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation self recursion"
+                        },
+                        "limitation-str-conversion.vlt": {
+                            "type": "file",
+                            "path": "limitation-str-conversion.vlt",
+                            "num": 115,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation str conversion"
+                        },
+                        "limitation-top-level-loop-control.vlt": {
+                            "type": "file",
+                            "path": "limitation-top-level-loop-control.vlt",
+                            "num": 116,
+                            "grade": "advanced",
+                            "description": "Runnable ValtCommand example: limitation top level loop control"
+                        }
+                    }
+                },
+                "exceptions": {
+                    "type": "folder",
+                    "path": "exceptions",
+                    "num": 14,
+                    "grade": "intermediate",
+                    "description": "Expected output files (.expected) for language reference examples",
+                    "parts": {
+                        "types-any-arithmetic.expected": {
+                            "type": "file",
+                            "path": "types-any-arithmetic.expected",
+                            "num": 1,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types any arithmetic"
+                        },
+                        "types-any-bool-to-int.expected": {
+                            "type": "file",
+                            "path": "types-any-bool-to-int.expected",
+                            "num": 2,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types any bool to int"
+                        },
+                        "types-any-float-truncation.expected": {
+                            "type": "file",
+                            "path": "types-any-float-truncation.expected",
+                            "num": 3,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types any float truncation"
+                        },
+                        "types-any-runtime-string.expected": {
+                            "type": "file",
+                            "path": "types-any-runtime-string.expected",
+                            "num": 4,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types any runtime string"
+                        },
+                        "types-any-string-to-float.expected": {
+                            "type": "file",
+                            "path": "types-any-string-to-float.expected",
+                            "num": 5,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types any string to float"
+                        },
+                        "types-any-string-to-int.expected": {
+                            "type": "file",
+                            "path": "types-any-string-to-int.expected",
+                            "num": 6,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types any string to int"
+                        },
+                        "types-any-void-to-int.expected": {
+                            "type": "file",
+                            "path": "types-any-void-to-int.expected",
+                            "num": 7,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types any void to int"
+                        },
+                        "types-any.expected": {
+                            "type": "file",
+                            "path": "types-any.expected",
+                            "num": 8,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types any"
+                        },
+                        "types-arithmetic-conversions.expected": {
+                            "type": "file",
+                            "path": "types-arithmetic-conversions.expected",
+                            "num": 9,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types arithmetic conversions"
+                        },
+                        "types-assignment-incompatible.expected": {
+                            "type": "file",
+                            "path": "types-assignment-incompatible.expected",
+                            "num": 10,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types assignment incompatible"
+                        },
+                        "types-assignment-int-float.expected": {
+                            "type": "file",
+                            "path": "types-assignment-int-float.expected",
+                            "num": 11,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types assignment int float"
+                        },
+                        "types-bool-int-equality.expected": {
+                            "type": "file",
+                            "path": "types-bool-int-equality.expected",
+                            "num": 12,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types bool int equality"
+                        },
+                        "types-comparisons.expected": {
+                            "type": "file",
+                            "path": "types-comparisons.expected",
+                            "num": 13,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types comparisons"
+                        },
+                        "types-constants.expected": {
+                            "type": "file",
+                            "path": "types-constants.expected",
+                            "num": 14,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types constants"
+                        },
+                        "types-float-division-zero.expected": {
+                            "type": "file",
+                            "path": "types-float-division-zero.expected",
+                            "num": 15,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types float division zero"
+                        },
+                        "types-float-limits.expected": {
+                            "type": "file",
+                            "path": "types-float-limits.expected",
+                            "num": 16,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types float limits"
+                        },
+                        "types-float-max-to-int.expected": {
+                            "type": "file",
+                            "path": "types-float-max-to-int.expected",
+                            "num": 17,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types float max to int"
+                        },
+                        "types-float-overflow.expected": {
+                            "type": "file",
+                            "path": "types-float-overflow.expected",
+                            "num": 18,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types float overflow"
+                        },
+                        "types-float-precision.expected": {
+                            "type": "file",
+                            "path": "types-float-precision.expected",
+                            "num": 19,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types float precision"
+                        },
+                        "types-inf-power.expected": {
+                            "type": "file",
+                            "path": "types-inf-power.expected",
+                            "num": 20,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types inf power"
+                        },
+                        "types-infinity-to-int.expected": {
+                            "type": "file",
+                            "path": "types-infinity-to-int.expected",
+                            "num": 21,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types infinity to int"
+                        },
+                        "types-int-division-zero.expected": {
+                            "type": "file",
+                            "path": "types-int-division-zero.expected",
+                            "num": 22,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types int division zero"
+                        },
+                        "types-int-limits.expected": {
+                            "type": "file",
+                            "path": "types-int-limits.expected",
+                            "num": 23,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types int limits"
+                        },
+                        "types-int-out-of-range.expected": {
+                            "type": "file",
+                            "path": "types-int-out-of-range.expected",
+                            "num": 24,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types int out of range"
+                        },
+                        "types-integer-div-overflow.expected": {
+                            "type": "file",
+                            "path": "types-integer-div-overflow.expected",
+                            "num": 25,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types integer div overflow"
+                        },
+                        "types-integer-mod-overflow.expected": {
+                            "type": "file",
+                            "path": "types-integer-mod-overflow.expected",
+                            "num": 26,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types integer mod overflow"
+                        },
+                        "types-literals.expected": {
+                            "type": "file",
+                            "path": "types-literals.expected",
+                            "num": 27,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types literals"
+                        },
+                        "types-nan-inf-comparisons.expected": {
+                            "type": "file",
+                            "path": "types-nan-inf-comparisons.expected",
+                            "num": 28,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types nan inf comparisons"
+                        },
+                        "types-nan-inf-operations.expected": {
+                            "type": "file",
+                            "path": "types-nan-inf-operations.expected",
+                            "num": 29,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types nan inf operations"
+                        },
+                        "types-nan-power.expected": {
+                            "type": "file",
+                            "path": "types-nan-power.expected",
+                            "num": 30,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types nan power"
+                        },
+                        "types-nonfinite-to-int.expected": {
+                            "type": "file",
+                            "path": "types-nonfinite-to-int.expected",
+                            "num": 31,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types nonfinite to int"
+                        },
+                        "types-power-overflow.expected": {
+                            "type": "file",
+                            "path": "types-power-overflow.expected",
+                            "num": 32,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types power overflow"
+                        },
+                        "types-string-add.expected": {
+                            "type": "file",
+                            "path": "types-string-add.expected",
+                            "num": 33,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types string add"
+                        },
+                        "types-string-int-equality.expected": {
+                            "type": "file",
+                            "path": "types-string-int-equality.expected",
+                            "num": 34,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types string int equality"
+                        },
+                        "types-string-order.expected": {
+                            "type": "file",
+                            "path": "types-string-order.expected",
+                            "num": 35,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types string order"
+                        },
+                        "types-void.expected": {
+                            "type": "file",
+                            "path": "types-void.expected",
+                            "num": 36,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: types void"
+                        },
+                        "variables-assign-user-constant.expected": {
+                            "type": "file",
+                            "path": "variables-assign-user-constant.expected",
+                            "num": 37,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables assign user constant"
+                        },
+                        "variables-bare-name.expected": {
+                            "type": "file",
+                            "path": "variables-bare-name.expected",
+                            "num": 38,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables bare name"
+                        },
+                        "variables-builtin-redeclaration.expected": {
+                            "type": "file",
+                            "path": "variables-builtin-redeclaration.expected",
+                            "num": 39,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables builtin redeclaration"
+                        },
+                        "variables-constant.expected": {
+                            "type": "file",
+                            "path": "variables-constant.expected",
+                            "num": 40,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables constant"
+                        },
+                        "variables-declare-reassign.expected": {
+                            "type": "file",
+                            "path": "variables-declare-reassign.expected",
+                            "num": 41,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables declare reassign"
+                        },
+                        "variables-function-local-scope.expected": {
+                            "type": "file",
+                            "path": "variables-function-local-scope.expected",
+                            "num": 42,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables function local scope"
+                        },
+                        "variables-function-local-visible.expected": {
+                            "type": "file",
+                            "path": "variables-function-local-visible.expected",
+                            "num": 43,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables function local visible"
+                        },
+                        "variables-function-outer-assignment.expected": {
+                            "type": "file",
+                            "path": "variables-function-outer-assignment.expected",
+                            "num": 44,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables function outer assignment"
+                        },
+                        "variables-if-local-scope.expected": {
+                            "type": "file",
+                            "path": "variables-if-local-scope.expected",
+                            "num": 45,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables if local scope"
+                        },
+                        "variables-if-outer-assignment.expected": {
+                            "type": "file",
+                            "path": "variables-if-outer-assignment.expected",
+                            "num": 46,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables if outer assignment"
+                        },
+                        "variables-if-shadow.expected": {
+                            "type": "file",
+                            "path": "variables-if-shadow.expected",
+                            "num": 47,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables if shadow"
+                        },
+                        "variables-inspect-shadowing.expected": {
+                            "type": "file",
+                            "path": "variables-inspect-shadowing.expected",
+                            "num": 48,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables inspect shadowing"
+                        },
+                        "variables-inspect.expected": {
+                            "type": "file",
+                            "path": "variables-inspect.expected",
+                            "num": 49,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables inspect"
+                        },
+                        "variables-keyword-name.expected": {
+                            "type": "file",
+                            "path": "variables-keyword-name.expected",
+                            "num": 50,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables keyword name"
+                        },
+                        "variables-library-names.expected": {
+                            "type": "file",
+                            "path": "variables-library-names.expected",
+                            "num": 51,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables library names"
+                        },
+                        "variables-missing-initializer.expected": {
+                            "type": "file",
+                            "path": "variables-missing-initializer.expected",
+                            "num": 52,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables missing initializer"
+                        },
+                        "variables-names.expected": {
+                            "type": "file",
+                            "path": "variables-names.expected",
+                            "num": 53,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables names"
+                        },
+                        "variables-pi-assignment.expected": {
+                            "type": "file",
+                            "path": "variables-pi-assignment.expected",
+                            "num": 54,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables pi assignment"
+                        },
+                        "variables-redeclaration.expected": {
+                            "type": "file",
+                            "path": "variables-redeclaration.expected",
+                            "num": 55,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables redeclaration"
+                        },
+                        "variables-shadow-stdio.expected": {
+                            "type": "file",
+                            "path": "variables-shadow-stdio.expected",
+                            "num": 56,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables shadow stdio"
+                        },
+                        "variables-undeclared.expected": {
+                            "type": "file",
+                            "path": "variables-undeclared.expected",
+                            "num": 57,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables undeclared"
+                        },
+                        "variables-untyped-declaration.expected": {
+                            "type": "file",
+                            "path": "variables-untyped-declaration.expected",
+                            "num": 58,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: variables untyped declaration"
+                        },
+                        "statements-call-alone.expected": {
+                            "type": "file",
+                            "path": "statements-call-alone.expected",
+                            "num": 59,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements call alone"
+                        },
+                        "statements-else-if.expected": {
+                            "type": "file",
+                            "path": "statements-else-if.expected",
+                            "num": 60,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements else if"
+                        },
+                        "statements-expression-alone.expected": {
+                            "type": "file",
+                            "path": "statements-expression-alone.expected",
+                            "num": 61,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements expression alone"
+                        },
+                        "statements-function-in-function.expected": {
+                            "type": "file",
+                            "path": "statements-function-in-function.expected",
+                            "num": 62,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements function in function"
+                        },
+                        "statements-function-in-if.expected": {
+                            "type": "file",
+                            "path": "statements-function-in-if.expected",
+                            "num": 63,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements function in if"
+                        },
+                        "statements-function-in-loop.expected": {
+                            "type": "file",
+                            "path": "statements-function-in-loop.expected",
+                            "num": 64,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements function in loop"
+                        },
+                        "statements-if-condition-error.expected": {
+                            "type": "file",
+                            "path": "statements-if-condition-error.expected",
+                            "num": 65,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements if condition error"
+                        },
+                        "statements-if-else.expected": {
+                            "type": "file",
+                            "path": "statements-if-else.expected",
+                            "num": 66,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements if else"
+                        },
+                        "statements-if-empty.expected": {
+                            "type": "file",
+                            "path": "statements-if-empty.expected",
+                            "num": 67,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements if empty"
+                        },
+                        "statements-if-missing-end.expected": {
+                            "type": "file",
+                            "path": "statements-if-missing-end.expected",
+                            "num": 68,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements if missing end"
+                        },
+                        "statements-if-missing-then.expected": {
+                            "type": "file",
+                            "path": "statements-if-missing-then.expected",
+                            "num": 69,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements if missing then"
+                        },
+                        "statements-if-nested.expected": {
+                            "type": "file",
+                            "path": "statements-if-nested.expected",
+                            "num": 70,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements if nested"
+                        },
+                        "statements-missing-return.expected": {
+                            "type": "file",
+                            "path": "statements-missing-return.expected",
+                            "num": 71,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements missing return"
+                        },
+                        "statements-order-comments.expected": {
+                            "type": "file",
+                            "path": "statements-order-comments.expected",
+                            "num": 72,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements order comments"
+                        },
+                        "statements-return-in-if.expected": {
+                            "type": "file",
+                            "path": "statements-return-in-if.expected",
+                            "num": 73,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements return in if"
+                        },
+                        "statements-return-not-on-all-paths.expected": {
+                            "type": "file",
+                            "path": "statements-return-not-on-all-paths.expected",
+                            "num": 74,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements return not on all paths"
+                        },
+                        "statements-return-outside-function.expected": {
+                            "type": "file",
+                            "path": "statements-return-outside-function.expected",
+                            "num": 75,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements return outside function"
+                        },
+                        "statements-runtime-error.expected": {
+                            "type": "file",
+                            "path": "statements-runtime-error.expected",
+                            "num": 76,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements runtime error"
+                        },
+                        "statements-semantic-before-execution.expected": {
+                            "type": "file",
+                            "path": "statements-semantic-before-execution.expected",
+                            "num": 77,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: statements semantic before execution"
+                        },
+                        "logical-short-circuit-evaluated.expected": {
+                            "type": "file",
+                            "path": "logical-short-circuit-evaluated.expected",
+                            "num": 78,
+                            "grade": "intermediate",
+                            "description": "Expected output for language reference example: logical short circuit evaluated"
+                        },
+                        "logical-short-circuit-skipped.expected": {
+                            "type": "file",
+                            "path": "logical-short-circuit-skipped.expected",
+                            "num": 79,
+                            "grade": "intermediate",
+                            "description": "Expected output for language reference example: logical short circuit skipped"
+                        },
+                        "loops-break-continue.expected": {
+                            "type": "file",
+                            "path": "loops-break-continue.expected",
+                            "num": 80,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops break continue"
+                        },
+                        "loops-break-in-called-function.expected": {
+                            "type": "file",
+                            "path": "loops-break-in-called-function.expected",
+                            "num": 81,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops break in called function"
+                        },
+                        "loops-call-function.expected": {
+                            "type": "file",
+                            "path": "loops-call-function.expected",
+                            "num": 82,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops call function"
+                        },
+                        "loops-for-condition-error.expected": {
+                            "type": "file",
+                            "path": "loops-for-condition-error.expected",
+                            "num": 83,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops for condition error"
+                        },
+                        "loops-for-false-condition.expected": {
+                            "type": "file",
+                            "path": "loops-for-false-condition.expected",
+                            "num": 84,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops for false condition"
+                        },
+                        "loops-for-missing-end.expected": {
+                            "type": "file",
+                            "path": "loops-for-missing-end.expected",
+                            "num": 85,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops for missing end"
+                        },
+                        "loops-for-order.expected": {
+                            "type": "file",
+                            "path": "loops-for-order.expected",
+                            "num": 86,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops for order"
+                        },
+                        "loops-for-variable-after.expected": {
+                            "type": "file",
+                            "path": "loops-for-variable-after.expected",
+                            "num": 87,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops for variable after"
+                        },
+                        "loops-in-function.expected": {
+                            "type": "file",
+                            "path": "loops-in-function.expected",
+                            "num": 88,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops in function"
+                        },
+                        "loops-iteration-count.expected": {
+                            "type": "file",
+                            "path": "loops-iteration-count.expected",
+                            "num": 89,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops iteration count"
+                        },
+                        "loops-missing-end.expected": {
+                            "type": "file",
+                            "path": "loops-missing-end.expected",
+                            "num": 90,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops missing end"
+                        },
+                        "loops-nested-control.expected": {
+                            "type": "file",
+                            "path": "loops-nested-control.expected",
+                            "num": 91,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops nested control"
+                        },
+                        "loops-scope-shadow.expected": {
+                            "type": "file",
+                            "path": "loops-scope-shadow.expected",
+                            "num": 92,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops scope shadow"
+                        },
+                        "loops-while-break-continue.expected": {
+                            "type": "file",
+                            "path": "loops-while-break-continue.expected",
+                            "num": 93,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops while break continue"
+                        },
+                        "loops-while-condition-type-error.expected": {
+                            "type": "file",
+                            "path": "loops-while-condition-type-error.expected",
+                            "num": 94,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops while condition type error"
+                        },
+                        "loops-while-missing-then.expected": {
+                            "type": "file",
+                            "path": "loops-while-missing-then.expected",
+                            "num": 95,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops while missing then"
+                        },
+                        "loops-while-scope-shadow.expected": {
+                            "type": "file",
+                            "path": "loops-while-scope-shadow.expected",
+                            "num": 96,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops while scope shadow"
+                        },
+                        "loops-while.expected": {
+                            "type": "file",
+                            "path": "loops-while.expected",
+                            "num": 97,
+                            "grade": "beginner",
+                            "description": "Expected output for language reference example: loops while"
+                        },
+                        "builtin-format-missing-placeholder.expected": {
+                            "type": "file",
+                            "path": "builtin-format-missing-placeholder.expected",
+                            "num": 98,
+                            "grade": "intermediate",
+                            "description": "Expected output for language reference example: builtin format missing placeholder"
+                        },
+                        "builtin-format-unmatched-brace.expected": {
+                            "type": "file",
+                            "path": "builtin-format-unmatched-brace.expected",
+                            "num": 99,
+                            "grade": "intermediate",
+                            "description": "Expected output for language reference example: builtin format unmatched brace"
+                        },
+                        "builtin-return-types.expected": {
+                            "type": "file",
+                            "path": "builtin-return-types.expected",
+                            "num": 100,
+                            "grade": "intermediate",
+                            "description": "Expected output for language reference example: builtin return types"
+                        },
+                        "errors-division-by-zero.expected": {
+                            "type": "file",
+                            "path": "errors-division-by-zero.expected",
+                            "num": 101,
+                            "grade": "intermediate",
+                            "description": "Expected output for language reference example: errors division by zero"
+                        },
+                        "errors-incompatible-assignment.expected": {
+                            "type": "file",
+                            "path": "errors-incompatible-assignment.expected",
+                            "num": 102,
+                            "grade": "intermediate",
+                            "description": "Expected output for language reference example: errors incompatible assignment"
+                        },
+                        "errors-syntax-error.expected": {
+                            "type": "file",
+                            "path": "errors-syntax-error.expected",
+                            "num": 103,
+                            "grade": "intermediate",
+                            "description": "Expected output for language reference example: errors syntax error"
+                        },
+                        "errors-undefined-function.expected": {
+                            "type": "file",
+                            "path": "errors-undefined-function.expected",
+                            "num": 104,
+                            "grade": "intermediate",
+                            "description": "Expected output for language reference example: errors undefined function"
+                        },
+                        "limitation-explicit-int-conversion.expected": {
+                            "type": "file",
+                            "path": "limitation-explicit-int-conversion.expected",
+                            "num": 105,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation explicit int conversion"
+                        },
+                        "limitation-float-conversion.expected": {
+                            "type": "file",
+                            "path": "limitation-float-conversion.expected",
+                            "num": 106,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation float conversion"
+                        },
+                        "limitation-float-to-int-parameter.expected": {
+                            "type": "file",
+                            "path": "limitation-float-to-int-parameter.expected",
+                            "num": 107,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation float to int parameter"
+                        },
+                        "limitation-forward-call.expected": {
+                            "type": "file",
+                            "path": "limitation-forward-call.expected",
+                            "num": 108,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation forward call"
+                        },
+                        "limitation-import.expected": {
+                            "type": "file",
+                            "path": "limitation-import.expected",
+                            "num": 109,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation import"
+                        },
+                        "limitation-int-conversion.expected": {
+                            "type": "file",
+                            "path": "limitation-int-conversion.expected",
+                            "num": 110,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation int conversion"
+                        },
+                        "limitation-integer-only-tag.expected": {
+                            "type": "file",
+                            "path": "limitation-integer-only-tag.expected",
+                            "num": 111,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation integer only tag"
+                        },
+                        "limitation-mutual-recursion.expected": {
+                            "type": "file",
+                            "path": "limitation-mutual-recursion.expected",
+                            "num": 112,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation mutual recursion"
+                        },
+                        "limitation-numeric-tag-conversion.expected": {
+                            "type": "file",
+                            "path": "limitation-numeric-tag-conversion.expected",
+                            "num": 113,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation numeric tag conversion"
+                        },
+                        "limitation-self-recursion.expected": {
+                            "type": "file",
+                            "path": "limitation-self-recursion.expected",
+                            "num": 114,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation self recursion"
+                        },
+                        "limitation-str-conversion.expected": {
+                            "type": "file",
+                            "path": "limitation-str-conversion.expected",
+                            "num": 115,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation str conversion"
+                        },
+                        "limitation-top-level-loop-control.expected": {
+                            "type": "file",
+                            "path": "limitation-top-level-loop-control.expected",
+                            "num": 116,
+                            "grade": "advanced",
+                            "description": "Expected output for language reference example: limitation top level loop control"
+                        }
+                    }
+                }
+            }
+        },
+        "Embedding Guide": {
+            "type": "folder",
+            "path": "Embedding-Guide",
+            "num": 4,
+            "grade": "advanced",
+            "description": "Guide for embedding and using ValtCommand in 3rd-party C++ applications",
+            "last_update_version": "1.0.0",
+            "category": "REFERENCES",
+            "parts": {
+                "README.md": {
+                    "type": "file",
+                    "path": "README.md",
+                    "num": 0,
+                    "grade": "intermediate",
+                    "description": "Index and quick start for the C++ Embedding Guide"
+                },
+                "Fast_Start.md": {
+                    "type": "file",
+                    "path": "Fast_Start.md",
+                    "num": 1,
+                    "grade": "intermediate",
+                    "description": "Quick start covering building, linking, running scripts, native functions, and debugging"
+                },
+                "installation.md": {
+                    "type": "file",
+                    "path": "installation.md",
+                    "num": 2,
+                    "grade": "intermediate",
+                    "description": "Building, installing, and linking ValtCommand with CMake and C++20"
+                },
+                "running-code.md": {
+                    "type": "file",
+                    "path": "running-code.md",
+                    "num": 3,
+                    "grade": "intermediate",
+                    "description": "Running scripts with RunTime::run, run_file, scope modes, and reset"
+                },
+                "reading-results.md": {
+                    "type": "file",
+                    "path": "reading-results.md",
+                    "num": 4,
+                    "grade": "intermediate",
+                    "description": "Reading RunResult, top-level returns, and global variables"
+                },
+                "native-functions.md": {
+                    "type": "file",
+                    "path": "native-functions.md",
+                    "num": 5,
+                    "grade": "advanced",
+                    "description": "Registering and implementing native C++ callback functions"
+                },
+                "debugger-tracer-events.md": {
+                    "type": "file",
+                    "path": "debugger-tracer-events.md",
+                    "num": 6,
+                    "grade": "advanced",
+                    "description": "Using the debugger, breakpoints, callbacks, and tracer events from C++"
+                },
+                "known-limitations.md": {
+                    "type": "file",
+                    "path": "known-limitations.md",
+                    "num": 7,
+                    "grade": "advanced",
+                    "description": "Known embedding caveats and runtime limitations"
+                },
+                "runtime-reference.md": {
+                    "type": "file",
+                    "path": "runtime-reference.md",
+                    "num": 8,
+                    "grade": "advanced",
+                    "description": "Index of the C++ runtime API reference pages"
+                },
+                "runtime.md": {
+                    "type": "file",
+                    "path": "runtime.md",
+                    "num": 9,
+                    "grade": "advanced",
+                    "description": "Detailed API reference for vltc::Runtime::RunTime"
+                },
+                "scope.md": {
+                    "type": "file",
+                    "path": "scope.md",
+                    "num": 10,
+                    "grade": "advanced",
+                    "description": "Detailed API reference for vltc::Scopes::Scope"
+                },
+                "debugger.md": {
+                    "type": "file",
+                    "path": "debugger.md",
+                    "num": 11,
+                    "grade": "advanced",
+                    "description": "Detailed API reference for vltc::DevTools::Debugger and event records"
+                },
+                "API-Coverage.md": {
+                    "type": "file",
+                    "path": "API-Coverage.md",
+                    "num": 12,
+                    "grade": "advanced",
+                    "description": "Public header API coverage matrix for RunTime, Scope, and Debugger"
+                },
+                "examples": {
+                    "type": "folder",
+                    "path": "examples",
+                    "num": 13,
+                    "grade": "advanced",
+                    "description": "C++ embedding examples, CMake setup, and sample script",
+                    "parts": {
+                        "CMakeLists.txt": {
+                            "type": "file",
+                            "path": "CMakeLists.txt",
+                            "num": 1,
+                            "grade": "intermediate",
+                            "description": "CMake configuration for building the C++ embedding examples"
+                        },
+                        "sample.vlt": {
+                            "type": "file",
+                            "path": "sample.vlt",
+                            "num": 2,
+                            "grade": "beginner",
+                            "description": "Sample ValtCommand script used by the embedding examples"
+                        },
+                        "running.cpp": {
+                            "type": "file",
+                            "path": "running.cpp",
+                            "num": 3,
+                            "grade": "intermediate",
+                            "description": "C++ example demonstrating RunTime::run and ScopeMode"
+                        },
+                        "results.cpp": {
+                            "type": "file",
+                            "path": "results.cpp",
+                            "num": 4,
+                            "grade": "intermediate",
+                            "description": "C++ example demonstrating reading RunResult and variables"
+                        },
+                        "host_file.cpp": {
+                            "type": "file",
+                            "path": "host_file.cpp",
+                            "num": 5,
+                            "grade": "intermediate",
+                            "description": "C++ example demonstrating RunTime::run_file"
+                        },
+                        "native.cpp": {
+                            "type": "file",
+                            "path": "native.cpp",
+                            "num": 6,
+                            "grade": "advanced",
+                            "description": "C++ example demonstrating registering native C++ functions"
+                        },
+                        "debugger.cpp": {
+                            "type": "file",
+                            "path": "debugger.cpp",
+                            "num": 7,
+                            "grade": "advanced",
+                            "description": "C++ example demonstrating Debugger breakpoints and events"
+                        },
+                        "reference.cpp": {
+                            "type": "file",
+                            "path": "reference.cpp",
+                            "num": 8,
+                            "grade": "advanced",
+                            "description": "C++ example demonstrating runtime API usage"
+                        },
+                        "known_limitations.cpp": {
+                            "type": "file",
+                            "path": "known_limitations.cpp",
+                            "num": 9,
+                            "grade": "advanced",
+                            "description": "C++ example demonstrating runtime limitation behaviors"
+                        },
+                        "probes": {
+                            "type": "folder",
+                            "path": "probes",
+                            "num": 10,
+                            "grade": "advanced",
+                            "description": "Probe notes for embedding examples",
+                            "parts": {
+                                "unverified.md": {
+                                    "type": "file",
+                                    "path": "unverified.md",
+                                    "num": 1,
+                                    "grade": "advanced",
+                                    "description": "Notes on unverified probe behaviors in embedding examples"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

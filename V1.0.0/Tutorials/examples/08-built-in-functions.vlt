@@ -1,0 +1,4 @@
+SET magnitude<float> = CALL abs x<int>:-8 END
+SET message<str> = CALL format text<str>:"{name}: {value}; again {name}" name<str>:"Magnitude" value<float>:GET magnitude END
+CALL println value<str>:GET message END
+CALL println value<float>:GET PI END

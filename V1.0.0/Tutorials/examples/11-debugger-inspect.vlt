@@ -1,0 +1,7 @@
+SET total<int> = 2
+SET index<int> = 0
+WHILE GET index < 1 THEN
+    SET total = GET total + 1
+    SET index = GET index + 1
+END
+CALL println value<int>:GET total END

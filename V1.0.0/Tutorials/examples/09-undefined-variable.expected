@@ -1,0 +1,10 @@
+
+NameError: 'missing' is not defined
+------------------------------------------
+1-|  CALL println value<int>:GET missing END
+
+------------------------------------------
+Unknown variable
+
+File: <exemples_path>/09-undefined-variable.vlt
+

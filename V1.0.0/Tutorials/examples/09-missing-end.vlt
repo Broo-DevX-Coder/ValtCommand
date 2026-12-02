@@ -1,0 +1,2 @@
+IF True THEN
+    CALL println value<str>:"inside" END

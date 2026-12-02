@@ -1,0 +1,6 @@
+CALL println value<int>:42 END
+CALL println value<float>:3.5 END
+CALL println value<int>:2.6 END
+CALL println value<str>:"hello" END
+CALL println value<bool>:True END
+CALL println value<bool>:False END
