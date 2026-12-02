@@ -6,7 +6,6 @@
         "1.0.0": {
             "PATH": "V1.0.0",
             "config": "Config.json",
-            "installation":"installation.md",
             "textmate": "TextMates/V1.0.json",
             "name": "1.0.0",
             "id": 1,
