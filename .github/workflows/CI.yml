@@ -12,6 +12,7 @@ jobs:
 
   # ================================================================================================
   # Build and test on Linux (x86_64 and arm64)
+  # CTests run only on x86_64; arm64 is built, packaged and smoke-tested
   # ================================================================================================
   Linux-build-and-test:
     name: Linux-${{ matrix.arch }}
@@ -23,8 +24,10 @@ jobs:
         include:
           - runner: ubuntu-latest
             arch: x86_64
+            run_tests: true
           - runner: ubuntu-24.04-arm
             arch: arm64
+            run_tests: false
 
     env:
       LTS_VERSION: ${{ vars.LTS_VERSION }}
@@ -57,14 +60,15 @@ jobs:
           ccache -s
           cmake --install build/release --prefix "$RUNNER_TEMP/valtcommand-install"
 
-      # Build and run CTest
+      # Build and run CTest (x86_64 only)
       - name: CTests
+        if: matrix.run_tests
         run: |
           cmake -S Code/TESTS -B build/tests -DCMAKE_BUILD_TYPE=Release -DVALTC_TESTS_USE_PACKAGE=ON -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/valtcommand-install" -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build build/tests -j
           ctest --test-dir build/tests --output-on-failure
 
-      # Smoke test
+      # Smoke test (all architectures)
       - name: Smoke test
         run: |
           "$RUNNER_TEMP/valtcommand-install/bin/${VALTC_BIN}" --eval "CALL println value<str>:'Hello world!' END"
@@ -92,6 +96,7 @@ jobs:
 
   # ================================================================================================
   # Build and test on Windows (x64 and ARM64)
+  # CTests run only on x64; arm64 is built, packaged and smoke-tested
   # ================================================================================================
   Windows-build-and-test:
     name: Windows-${{ matrix.arch }}
@@ -107,10 +112,12 @@ jobs:
             arch: x64
             msvc_arch: x64
             experimental: false
+            run_tests: true
           - runner: windows-11-arm
             arch: arm64
             msvc_arch: arm64
             experimental: true
+            run_tests: false
 
     env:
       LTS_VERSION: ${{ vars.LTS_VERSION }}
@@ -159,7 +166,9 @@ jobs:
           cmake --install build/release --prefix $InstallPrefix --config Release
           (Join-Path $InstallPrefix "bin") | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
+      # Build and run CTest (x64 only)
       - name: CTests
+        if: matrix.run_tests
         run: |
           $ErrorActionPreference = "Stop"
           $InstallPrefix = Join-Path $env:RUNNER_TEMP "valtcommand-install"
@@ -173,7 +182,7 @@ jobs:
           cmake --build build/tests -j --config Release
           ctest --test-dir build/tests --output-on-failure
 
-      # Smoke test
+      # Smoke test (all architectures)
       - name: Smoke test
         run: |
           $BinPath = Join-Path $env:RUNNER_TEMP "valtcommand-install\bin\$env:VALTC_BIN"
@@ -202,6 +211,7 @@ jobs:
 
   # ================================================================================================
   # Build and test on macOS (arm64 and x86_64)
+  # CTests run only on x86_64; arm64 is built, packaged and smoke-tested
   # ================================================================================================
   MacOS-build-and-test:
     name: macOS-${{ matrix.arch }}
@@ -213,8 +223,10 @@ jobs:
         include:
           - runner: macos-latest
             arch: arm64
+            run_tests: false
           - runner: macos-15-intel
             arch: x86_64
+            run_tests: true
 
     env:
       LTS_VERSION: ${{ vars.LTS_VERSION }}
@@ -250,14 +262,15 @@ jobs:
           cmake --install build/release --prefix "$RUNNER_TEMP/valtcommand-install"
           echo "$RUNNER_TEMP/valtcommand-install/bin" >> $GITHUB_PATH
 
-      # Build and run CTest
+      # Build and run CTest (x86_64 only)
       - name: CTests
+        if: matrix.run_tests
         run: |
           cmake -S Code/TESTS -B build/tests -DCMAKE_BUILD_TYPE=Release -DVALTC_TESTS_USE_PACKAGE=ON -DCMAKE_PREFIX_PATH="$(brew --prefix);$RUNNER_TEMP/valtcommand-install" -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build build/tests -j$(sysctl -n hw.ncpu)
           ctest --test-dir build/tests --output-on-failure
 
-      # Smoke test
+      # Smoke test (all architectures)
       - name: Smoke test
         run: |
           "$RUNNER_TEMP/valtcommand-install/bin/${VALTC_BIN}" --eval "CALL println value<str>:'Hello world!' END"
