@@ -101,8 +101,6 @@ jobs:
   Windows-build-and-test:
     name: Windows-${{ matrix.arch }}
     runs-on: ${{ matrix.runner }}
-    # The ARM64 job is experimental: if it fails, it does not block the release
-    continue-on-error: ${{ matrix.experimental }}
 
     strategy:
       fail-fast: false
@@ -111,12 +109,10 @@ jobs:
           - runner: windows-latest
             arch: x64
             msvc_arch: x64
-            experimental: false
             run_tests: true
           - runner: windows-11-arm
             arch: arm64
             msvc_arch: arm64
-            experimental: true
             run_tests: false
 
     env:
@@ -297,7 +293,7 @@ jobs:
 
 
   # ================================================================================================
-  # Create GitHub Release
+  # Create GitHub Release (runs only if ALL jobs above succeeded)
   # ================================================================================================
   release:
     needs:
