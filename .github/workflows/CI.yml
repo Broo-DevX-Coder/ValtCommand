@@ -11,7 +11,7 @@ on:
 jobs:
 
   # ================================================================================================
-  # Build and test with linux
+  # Build and test on Linux
   # ================================================================================================
   Linux-build-and-test:
     runs-on: ubuntu-latest
@@ -38,8 +38,8 @@ jobs:
       - name: Install needed libraries
         run: sudo apt-get update && sudo apt-get install -y ccache rpm
 
-      # Run building by cmake
-      - name: Build Binary app by cmake
+      # Build with CMake
+      - name: Build binary app with CMake
         run: |
           ccache -z
           cmake -S Code -B build/release -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
@@ -47,20 +47,20 @@ jobs:
           ccache -s
           cmake --install build/release --prefix "$RUNNER_TEMP/valtcommand-install"
 
-      # build ctests and test
+      # Build and run CTest
       - name: CTests
         run: |
           cmake -S Code/TESTS -B build/tests -DCMAKE_BUILD_TYPE=Release -DVALTC_TESTS_USE_PACKAGE=ON -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/valtcommand-install" -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build build/tests -j
           ctest --test-dir build/tests --output-on-failure
 
-      # A small test before start
-      - name: Last test
+      # Smoke test
+      - name: Smoke test
         run: |
-          "$RUNNER_TEMP/valtcommand-install/bin/${VALTC_BIN}" --eval "CALL println value<str>:'Hellow world!' END"
+          "$RUNNER_TEMP/valtcommand-install/bin/${VALTC_BIN}" --eval "CALL println value<str>:'Hello world!' END"
 
-      # Create packages by cpack
-      - name: Cpack create
+      # Create packages with CPack
+      - name: CPack create
         run: | 
           cd build/release 
           cpack -C Release
@@ -81,7 +81,7 @@ jobs:
 
 
   # ================================================================================================
-  # Build and test by windows
+  # Build and test on Windows
   # ================================================================================================
   Windows-build-and-test:
     runs-on: windows-latest
@@ -124,7 +124,7 @@ jobs:
           cmake --build build/release -j --config Release
           ccache -s
 
-      - name: Cmake install
+      - name: CMake install
         run: |
           $ErrorActionPreference = "Stop"
           $InstallPrefix = Join-Path $env:RUNNER_TEMP "valtcommand-install"
@@ -145,14 +145,14 @@ jobs:
           cmake --build build/tests -j --config Release
           ctest --test-dir build/tests --output-on-failure
 
-      # A small test before start
-      - name: Last test
+      # Smoke test
+      - name: Smoke test
         run: |
           $BinPath = Join-Path $env:RUNNER_TEMP "valtcommand-install\bin\$env:VALTC_BIN"
-          & $BinPath --eval "CALL println value<str>:'Hellow world!' END"
+          & $BinPath --eval "CALL println value<str>:'Hello world!' END"
 
-      # Create packages by cpack
-      - name: Cpack create
+      # Create packages with CPack
+      - name: CPack create
         run: | 
           cd build/release 
           cpack -C Release
@@ -173,7 +173,7 @@ jobs:
 
 
   # ================================================================================================
-  # Build and test with MacOS
+  # Build and test on macOS
   # ================================================================================================
   MacOS-build-and-test:
     runs-on: macos-latest
@@ -202,8 +202,8 @@ jobs:
       - name: Install needed libraries
         run: brew install ccache
 
-      # Run building by cmake
-      - name: Build Binary app by cmake
+      # Build with CMake
+      - name: Build binary app with CMake
         run: |
           ccache -z
           cmake -S Code -B build/release -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=$(brew --prefix) -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
@@ -212,20 +212,20 @@ jobs:
           cmake --install build/release --prefix "$RUNNER_TEMP/valtcommand-install"
           echo "$RUNNER_TEMP/valtcommand-install/bin" >> $GITHUB_PATH
 
-      # build ctests and test
+      # Build and run CTest
       - name: CTests
         run: |
           cmake -S Code/TESTS -B build/tests -DCMAKE_BUILD_TYPE=Release -DVALTC_TESTS_USE_PACKAGE=ON -DCMAKE_PREFIX_PATH="$(brew --prefix);$RUNNER_TEMP/valtcommand-install" -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           cmake --build build/tests -j$(sysctl -n hw.ncpu)
           ctest --test-dir build/tests --output-on-failure
 
-      # A small test before start
-      - name: Last test
+      # Smoke test
+      - name: Smoke test
         run: |
-          "$RUNNER_TEMP/valtcommand-install/bin/${VALTC_BIN}" --eval "CALL println value<str>:'Hellow world!' END"
+          "$RUNNER_TEMP/valtcommand-install/bin/${VALTC_BIN}" --eval "CALL println value<str>:'Hello world!' END"
 
-      # Create packages by cpack
-      - name: Cpack create
+      # Create packages with CPack
+      - name: CPack create
         run: | 
           cd build/release 
           cpack -C Release
@@ -246,7 +246,7 @@ jobs:
 
 
   # ================================================================================================
-  # Build and test with linux
+  # Create GitHub Release
   # ================================================================================================
   release:
     needs: 
@@ -269,7 +269,7 @@ jobs:
           path: dist
           merge-multiple: true
 
-      # Create the github repository
+      # Create the GitHub Release
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

@@ -77,7 +77,7 @@ TypeError: expected 'int', got 'str'
 - `get_variable` reads the global `answer` as text and reports its type.
 - The second run intentionally assigns a string to an integer; the host checks and prints the returned error type and message.
 
-**Build and run:** Run the minimal consumer in one line: `cmake -S DOCs/V1.0.0/Tutorials/cpp/minimal-consumer -B build/tutorial-host -DCMAKE_PREFIX_PATH=/your/install/prefix && cmake --build build/tutorial-host && ctest --test-dir build/tutorial-host --output-on-failure`.
+**Build and run:** Run the minimal consumer in one line: `cmake -S DOCs/Tutorials/cpp/minimal-consumer -B build/tutorial-host -DCMAKE_PREFIX_PATH=/your/install/prefix && cmake --build build/tutorial-host && ctest --test-dir build/tutorial-host --output-on-failure`.
 
 ## Common mistakes
 

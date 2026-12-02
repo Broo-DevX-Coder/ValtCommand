@@ -46,15 +46,15 @@ ValtCommand has no PyInstaller-like tool. A `.vlt` script cannot be bundled as a
 From the repository root, run:
 
 ```sh
-bash DOCs/V1.0.0/Tutorials/run_examples.sh
+bash DOCs/Tutorials/run_examples.sh
 ```
 
-This uses `Code/build/bin/valtc` by default; set `VALTC=/path/to/valtc` to use another V1.0.0 binary. The script checks normal output, error text and exit codes, debugger output, no-argument behavior, and wrong-path behavior. To run one script, use `Code/build/bin/valtc --file DOCs/V1.0.0/Tutorials/examples/01-first-script.vlt`.
+This uses `Code/build/bin/valtc` by default; set `VALTC=/path/to/valtc` to use another V1.0.0 binary. The script checks normal output, error text and exit codes, debugger output, no-argument behavior, and wrong-path behavior. To run one script, use `Code/build/bin/valtc --file DOCs/Tutorials/examples/01-first-script.vlt`.
 
 For the C++ examples, configure against the installed package, then build and run CTest:
 
 ```sh
-cmake -S DOCs/V1.0.0/Tutorials/cpp -B build/tutorials-cpp -DCMAKE_PREFIX_PATH=/your/install/prefix
+cmake -S DOCs/Tutorials/cpp -B build/tutorials-cpp -DCMAKE_PREFIX_PATH=/your/install/prefix
 cmake --build build/tutorials-cpp
 ctest --test-dir build/tutorials-cpp --output-on-failure
 ```

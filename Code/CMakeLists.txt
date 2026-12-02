@@ -24,7 +24,7 @@ elseif(UNIX)
     set(CMAKE_INSTALL_RPATH "$ORIGIN;$ORIGIN/../lib")
 endif()
 
-#Initialyze UTF-8 flag on MSVC
+# Initialize UTF-8 flag on MSVC
 if(MSVC)
     add_compile_options(/utf-8)
 endif()
@@ -32,7 +32,7 @@ endif()
 # Enable compile commands for IDEs
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# ASann and UBSan in Debug mode
+# ASan and UBSan in Debug mode
 if(CMAKE_BUILD_TYPE STREQUAL "Debug" AND NOT MSVC)
     add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer) 
     add_link_options(-fsanitize=address,undefined)
@@ -52,6 +52,7 @@ set(CPACK_PACKAGE_VERSION ${LibVersion})
 set(CPACK_PACKAGE_VENDOR "Broo-DevX-Coder")
 set(CPACK_PACKAGE_CONTACT "broodevx@gmail.com")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "ValtCommand embedded scripting language")
+set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/../LICENCE")
 
 if(WIN32)
     set(CPACK_GENERATOR "ZIP;NSIS")

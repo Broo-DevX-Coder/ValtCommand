@@ -141,7 +141,7 @@ int main(int argc, char* argv[]) {
         "GitHub: https://github.com/Broo-DevX-Coder/ValtCommand \n"
         "Licensed under the MIT License. \n"
         "This software is provided \"AS IS\", without warranty \n"
-        "of any kind. See the LICENSE file for details."
+        "of any kind. See the LICENCE file for details."
     );
 
     // ==================================================================

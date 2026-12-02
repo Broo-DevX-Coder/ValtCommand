@@ -15,7 +15,7 @@ cmake --install build --config Release
 Configure the package consumer examples with:
 
 ```sh
-cmake -S DOCs/V1.0.0/Embedding-Guide/examples -B build/examples \
+cmake -S DOCs/Embedding-Guide/examples -B build/examples \
   -DCMAKE_PREFIX_PATH=/chosen/prefix
 cmake --build build/examples --config Release
 ctest --test-dir build/examples --output-on-failure

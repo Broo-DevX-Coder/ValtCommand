@@ -67,9 +67,9 @@ target_link_libraries(project_b PRIVATE ValtCommand::valtcommand)
 From the repository root, configure, build, and run it:
 
 ```sh
-cmake -S DOCs/V1.0.0/Tutorials/cpp -B build/tutorials-cpp -DCMAKE_PREFIX_PATH=/usr/local
+cmake -S DOCs/Tutorials/cpp -B build/tutorials-cpp -DCMAKE_PREFIX_PATH=/usr/local
 cmake --build build/tutorials-cpp --config Release
-printf 'Sara\n' | build/tutorials-cpp/project_b DOCs/V1.0.0/Tutorials/examples/project-a.vlt
+printf 'Sara\n' | build/tutorials-cpp/project_b DOCs/Tutorials/examples/project-a.vlt
 ```
 
 **Expected output — Standard output:**

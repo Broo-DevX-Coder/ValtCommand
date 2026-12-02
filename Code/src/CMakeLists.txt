@@ -5,7 +5,7 @@ include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
 # =======================================================================
-# Create a dll or shred object
+# Create a DLL or shared object
 # =======================================================================
 function(create_module NAME FOLDER)
 
@@ -40,7 +40,7 @@ function(create_module NAME FOLDER)
 endfunction()
 
 # =======================================================================
-# Link objects with libs and thier self
+# Link objects with libraries
 # =======================================================================
 
 create_module(valtcommand ${CMAKE_CURRENT_SOURCE_DIR})

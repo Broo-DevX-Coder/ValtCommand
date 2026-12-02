@@ -20,7 +20,7 @@ target_include_directories(
     ../libraries
 )
 
-# Link the Main app with Endine
+# Link the main app with the engine
 target_link_libraries(
     valtc
     PRIVATE

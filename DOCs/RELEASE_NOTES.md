@@ -1,7 +1,7 @@
 # ValtCommand v1.0.0 Release Notes
 
 **Release Version:** `1.0.0`  
-**License:** MIT ([LICENCE](./LICENCE))  
+**License:** MIT ([LICENCE](../LICENCE))  
 **Standard:** C++20 (`CMake >= 3.20`)  
 
 ValtCommand `1.0.0` is the first stable release of the ValtCommand command-based scripting language, its command-line runner (`valtc`), and its embeddable C++20 runtime library (`ValtCommand::valtcommand`).
@@ -14,7 +14,7 @@ ValtCommand `1.0.0` is the first stable release of the ValtCommand command-based
 - **CLI Runner (`valtc`)**: Execute `.vlt` script files or inline expressions, with built-in interactive debugging, breakpoints, and tracer event logging.
 - **C++20 Embedding Library**: Clean CMake package (`ValtCommand::valtcommand`) with persistent/fresh execution scopes, native C++ callback registration, and host-controlled debugging hooks.
 - **Embedded Standard Libraries**: Built-in `STDIO`, `Format`, and `Math` libraries available out of the box without imports.
-- **Complete V1.0.0 Documentation**: Tutorials, Language Reference, C++ Embedding Guide, CLI Reference, runnable examples, and a TextMate grammar for `.vlt` files.
+- **Complete V1.0.0 Documentation**: Tutorials, Language Reference, C++ Embedding Guide, CLI Reference, and runnable examples.
 
 ---
 
@@ -44,7 +44,7 @@ ValtCommand `1.0.0` is the first stable release of the ValtCommand command-based
 - Execute scripts via `-f` / `--file <FILE>` or inline code via `-e` / `--eval <CODE>`.
 - Debugging and tracing options: `-d` / `--debug`, `--break <BREAKPOINT...>`, `-l` / `--logs`, and `--log-file` / `--logsf <FILE>`.
 - General flags: `-v` / `--version` and `-h` / `--help`.
-- See [CLI Reference](./DOCs/V1.0.0/cli.md).
+- See [CLI Reference](./cli.md).
 
 ### 4. C++20 Embedding & Packaging
 - Link via CMake using:
@@ -56,13 +56,12 @@ ValtCommand `1.0.0` is the first stable release of the ValtCommand command-based
 - Non-throwing `RunResult` reporting with error stage, category, message, line, and column.
 - `vltc::DevTools::Debugger` support for breakpoints, stepping, custom stop handlers, and tracer event callbacks.
 - Cross-platform CI build/test support for Linux, Windows, and macOS (`.github/workflows/CI.yml`), with CPack packaging configuration in `Code/CMakeLists.txt`.
-- See [Embedding Guide](./DOCs/V1.0.0/Embedding-Guide/README.md).
+- See [Embedding Guide](./Embedding-Guide/README.md).
 
-### 5. Documentation & Editor Support
-- [Tutorials](./DOCs/V1.0.0/Tutorials/README.md): 15 guided lessons, 2 end-to-end projects, and automated example verification.
-- [Language Reference](./DOCs/V1.0.0/Language-references/README.md): Lexical structure, EBNF grammar, types, operators, built-in libraries, errors, and debugger events.
-- [Embedding Guide](./DOCs/V1.0.0/Embedding-Guide/README.md): Installation, runtime/scope/debugger references, API coverage, and consumer examples.
-- [TextMate Grammar](./DOCs/TextMates/V1.0.json): Syntax highlighting definition (`source.valtcommand`) for `.vlt` files.
+### 5. Documentation
+- [Tutorials](./Tutorials/README.md): 15 guided lessons, 2 end-to-end projects, and automated example verification.
+- [Language Reference](./Language-references/README.md): Lexical structure, EBNF grammar, types, operators, built-in libraries, errors, and debugger events.
+- [Embedding Guide](./Embedding-Guide/README.md): Installation, runtime/scope/debugger references, API coverage, and consumer examples.
 
 ---
 
@@ -74,4 +73,4 @@ ValtCommand `1.0.0` is the first stable release of the ValtCommand command-based
 - **Numeric conversions & literal bounds**: Assigning or passing a `float` to an `int` truncates toward zero without an error; positive integer literals exceeding `INT_MAX` are not range-checked at parse time.
 - **Embedded debugger `exit` command**: The default stop handler's `exit` command calls `std::exit(0)`; embedded hosts should register a custom stop slot.
 
-For full details, see [Language Limitations](./DOCs/V1.0.0/Language-references/limitations.md) and [Embedding Limitations](./DOCs/V1.0.0/Embedding-Guide/known-limitations.md).
+For full details, see [Language Limitations](./Language-references/limitations.md) and [Embedding Limitations](./Embedding-Guide/known-limitations.md).
