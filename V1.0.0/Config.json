@@ -13,6 +13,7 @@
             "vlt"
         ]
     },
+    "installation":"installation.md",
     "parts": {
         "Tutorials": {
             "type": "folder",
