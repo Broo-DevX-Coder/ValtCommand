@@ -25,7 +25,7 @@ add_executable(valtcommand_runtime_tests
 target_link_libraries(valtcommand_runtime_tests PRIVATE ${VALTC_TEST_LIBRARY})
 
 # Bundle the runnable language examples and their status manifests for tests.
-set(VALTC_DOCS_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/../../DOCs/V1.0.0/Language-references")
+set(VALTC_DOCS_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/ref")
 set(VALTC_DOCS_DEST "${CMAKE_CURRENT_BINARY_DIR}/docs/V1.0.0/Language-references")
 file(COPY "${VALTC_DOCS_SOURCE}/examples" DESTINATION "${VALTC_DOCS_DEST}")
 file(COPY "${VALTC_DOCS_SOURCE}/exceptions" DESTINATION "${VALTC_DOCS_DEST}")
