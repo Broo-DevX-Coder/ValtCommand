@@ -69,12 +69,12 @@ jobs:
         with: 
           name: package-${{ runner.os }}
           path: |
-            build/*.tar.gz
-            build/*.zip
-            build/*.deb
-            build/*.rpm
-            build/*.exe
-            build/*.dmg
+            build/release/*.tar.gz
+            build/release/*.zip
+            build/release/*.deb
+            build/release/*.rpm
+            build/release/*.exe
+            build/release/*.dmg
           if-no-files-found: error
 
 
@@ -149,18 +149,24 @@ jobs:
           $BinPath = Join-Path $env:RUNNER_TEMP "valtcommand-install\bin\$env:VALTC_BIN"
           & $BinPath --eval "CALL println value<str>:'Hellow world!' END"
 
+      # Create packages by cpack
+      - name: Cpack create
+        run: | 
+          cd build/release 
+          cpack -C Release
+
       # Upload artifacts
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with: 
           name: package-${{ runner.os }}
           path: |
-            build/*.tar.gz
-            build/*.zip
-            build/*.deb
-            build/*.rpm
-            build/*.exe
-            build/*.dmg
+            build/release/*.tar.gz
+            build/release/*.zip
+            build/release/*.deb
+            build/release/*.rpm
+            build/release/*.exe
+            build/release/*.dmg
           if-no-files-found: error
 
 
@@ -216,18 +222,24 @@ jobs:
         run: |
           "$RUNNER_TEMP/valtcommand-install/bin/${VALTC_BIN}" --eval "CALL println value<str>:'Hellow world!' END"
 
+      # Create packages by cpack
+      - name: Cpack create
+        run: | 
+          cd build/release 
+          cpack -C Release
+
       # Upload artifacts
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with: 
           name: package-${{ runner.os }}
           path: |
-            build/*.tar.gz
-            build/*.zip
-            build/*.deb
-            build/*.rpm
-            build/*.exe
-            build/*.dmg
+            build/release/*.tar.gz
+            build/release/*.zip
+            build/release/*.deb
+            build/release/*.rpm
+            build/release/*.exe
+            build/release/*.dmg
           if-no-files-found: error
 
 
