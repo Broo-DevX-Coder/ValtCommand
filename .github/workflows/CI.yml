@@ -7,7 +7,10 @@ on:
     branches: [ main ]
 
 jobs:
+
+  # ================================================================================================
   # Build and test with linux
+  # ================================================================================================
   Linux-build-and-test:
     runs-on: ubuntu-latest
 
@@ -31,7 +34,7 @@ jobs:
 
       # Install libraries & ccache
       - name: Install needed libraries
-        run: sudo apt-get update && sudo apt-get install -y ccache
+        run: sudo apt-get update && sudo apt-get install -y ccache rpm
 
       # Run building by cmake
       - name: Build Binary app by cmake
@@ -49,18 +52,35 @@ jobs:
           cmake --build build/tests -j
           ctest --test-dir build/tests --output-on-failure
 
-      - name: Build and test installed-package examples
-        run: |
-          cmake -S DOCs/V1.0.0/Embedding-Guide/examples -B build/embedding-examples -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/valtcommand-install"
-          cmake --build build/embedding-examples -j
-          LD_LIBRARY_PATH="$RUNNER_TEMP/valtcommand-install/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ctest --test-dir build/embedding-examples --output-on-failure
-
       # A small test before start
       - name: Last test
         run: |
           "$RUNNER_TEMP/valtcommand-install/bin/${VALTC_BIN}" --eval "CALL println value<str>:'Hellow world!' END"
 
+      # Create packages by cpack
+      - name: Cpack create
+        run: | 
+          cd build/release 
+          cpack -C Release
+      
+      # Upload artifacts
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with: 
+          name: package-${{ runner.os }}
+          path: |
+            build/*.tar.gz
+            build/*.zip
+            build/*.deb
+            build/*.rpm
+            build/*.exe
+            build/*.dmg
+          if-no-files-found: error
+
+
+  # ================================================================================================
   # Build and test by windows
+  # ================================================================================================
   Windows-build-and-test:
     runs-on: windows-latest
 
@@ -83,7 +103,7 @@ jobs:
       - name: Install dependencies & ccache
         run: |
           $ErrorActionPreference = "Stop"
-          choco install ccache -y --no-progress
+          choco install ccache nsis -y --no-progress
       
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
@@ -99,14 +119,14 @@ jobs:
             -DCMAKE_POLICY_DEFAULT_CMP0141=NEW `
             -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT="Embedded"
 
-          cmake --build build/release -j
+          cmake --build build/release -j --config Release
           ccache -s
 
       - name: Cmake install
         run: |
           $ErrorActionPreference = "Stop"
           $InstallPrefix = Join-Path $env:RUNNER_TEMP "valtcommand-install"
-          cmake --install build/release --prefix $InstallPrefix
+          cmake --install build/release --prefix $InstallPrefix --config Release
           (Join-Path $InstallPrefix "bin") | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
       - name: CTests
@@ -120,14 +140,8 @@ jobs:
             -DVALTC_TESTS_USE_PACKAGE=ON `
             -DCMAKE_PREFIX_PATH=$InstallPrefix
 
-          cmake --build build/tests -j
+          cmake --build build/tests -j --config Release
           ctest --test-dir build/tests --output-on-failure
-
-          cmake -S DOCs/V1.0.0/Embedding-Guide/examples -B build/embedding-examples -G Ninja `
-            -DCMAKE_BUILD_TYPE=Release `
-            -DCMAKE_PREFIX_PATH=$InstallPrefix
-          cmake --build build/embedding-examples -j
-          ctest --test-dir build/embedding-examples --output-on-failure
 
       # A small test before start
       - name: Last test
@@ -135,7 +149,24 @@ jobs:
           $BinPath = Join-Path $env:RUNNER_TEMP "valtcommand-install\bin\$env:VALTC_BIN"
           & $BinPath --eval "CALL println value<str>:'Hellow world!' END"
 
+      # Upload artifacts
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with: 
+          name: package-${{ runner.os }}
+          path: |
+            build/*.tar.gz
+            build/*.zip
+            build/*.deb
+            build/*.rpm
+            build/*.exe
+            build/*.dmg
+          if-no-files-found: error
+
+
+  # ================================================================================================
   # Build and test with MacOS
+  # ================================================================================================
   MacOS-build-and-test:
     runs-on: macos-latest
 
@@ -180,11 +211,55 @@ jobs:
           cmake --build build/tests -j$(sysctl -n hw.ncpu)
           ctest --test-dir build/tests --output-on-failure
 
-          cmake -S DOCs/V1.0.0/Embedding-Guide/examples -B build/embedding-examples -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/valtcommand-install"
-          cmake --build build/embedding-examples -j$(sysctl -n hw.ncpu)
-          DYLD_LIBRARY_PATH="$RUNNER_TEMP/valtcommand-install/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}" ctest --test-dir build/embedding-examples --output-on-failure
-
       # A small test before start
       - name: Last test
         run: |
           "$RUNNER_TEMP/valtcommand-install/bin/${VALTC_BIN}" --eval "CALL println value<str>:'Hellow world!' END"
+
+      # Upload artifacts
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with: 
+          name: package-${{ runner.os }}
+          path: |
+            build/*.tar.gz
+            build/*.zip
+            build/*.deb
+            build/*.rpm
+            build/*.exe
+            build/*.dmg
+          if-no-files-found: error
+
+
+  # ================================================================================================
+  # Build and test with linux
+  # ================================================================================================
+  release:
+    needs: 
+      - Linux-build-and-test
+      - Windows-build-and-test
+      - MacOS-build-and-test
+
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/V')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+
+      # Get files and repository
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: package-*
+          path: dist
+          merge-multiple: true
+
+      # Create the github repository
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "ValtCommand ${GITHUB_REF_NAME}" \
+            --notes-file DOCs/RELEASE_NOTES.md

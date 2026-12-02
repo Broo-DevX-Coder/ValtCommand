@@ -42,8 +42,39 @@ endif()
 add_subdirectory(src)
 add_subdirectory(app)
 
-# CPack commands
+# ====================================================
+# CPack settings
+# ====================================================
+
+# --- Package information ---
 set(CPACK_PACKAGE_NAME "ValtCommand")
-set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
-set(CPACK_GENERATOR "TGZ;ZIP")
+set(CPACK_PACKAGE_VERSION ${LibVersion})
+set(CPACK_PACKAGE_VENDOR "Broo-DevX-Coder")
+set(CPACK_PACKAGE_CONTACT "broodevx@gmail.com")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "ValtCommand embedded scripting language")
+
+if(WIN32)
+    set(CPACK_GENERATOR "ZIP;NSIS")
+elseif(APPLE)
+    set(CPACK_GENERATOR "TGZ;DragNDrop")
+else()
+    set(CPACK_GENERATOR "TGZ;DEB;RPM")
+endif()
+
+# --- RPM ---
+set(CPACK_RPM_PACKAGE_LICENSE "MIT")   
+set(CPACK_RPM_FILE_NAME RPM-DEFAULT)   
+
+# --- Windows installer (NSIS) ---
+set(CPACK_NSIS_DISPLAY_NAME "ValtCommand")
+set(CPACK_NSIS_MODIFY_PATH ON) 
+
+# --- macOS disk image ---
+set(CPACK_DMG_FORMAT "UDZO")
+
+# --- Debian settings ---
+set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Broo-DevX <broodevx@gmail.com>")
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+
 include(CPack)
