@@ -174,11 +174,10 @@
 - ✅ Stable API
 - Production-Ready Release
     - ✅ zip / tar.gz (all systems)
-    - linux versions
-    - macos version
-    - windows version (installer)
+    - ✅ linux versions
+    - ✅ macos version
+    - ✅ windows version (installer)
 - Complete Documentation
     - ✅ All Language Documentations
-    - Installation
-    - Better roadmap page in website
-    - General README
+    - ✅ Installation
+    - ✅ General README
