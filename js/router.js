@@ -1,10 +1,11 @@
 /**
  * Parses window.location.hash into a structured route object without page reloads.
  * Supported routes:
- *   #/                     -> { view: "home" }
- *   #/installation         -> { view: "installation" }
- *   #/roadmap              -> { view: "roadmap" }
- *   #/<version>/<docPath>  -> { view: "docs", version: "1.0.0", docPath: "Tutorials/README.md" }
+ *   #/                        -> { view: "home" }
+ *   #/installation            -> { view: "installation" }
+ *   #/<version>/installation  -> { view: "installation", version: "1.0.0" }
+ *   #/roadmap                 -> { view: "roadmap" }
+ *   #/<version>/<docPath>     -> { view: "docs", version: "1.0.0", docPath: "Tutorials/README.md" }
  */
 export function parseHashRoute(defaultVersion = "1.0.0") {
   const rawHash = window.location.hash || "#/";
@@ -27,6 +28,12 @@ export function parseHashRoute(defaultVersion = "1.0.0") {
 
   // Otherwise treat first segment as version name (e.g., "1.0.0")
   const version = decodeURIComponent(segments[0]);
+  const second = segments[1]?.toLowerCase();
+
+  if (segments.length === 2 && second === "installation") {
+    return { view: "installation", version, docPath: "" };
+  }
+
   const docPath = segments
     .slice(1)
     .map((s) => decodeURIComponent(s))

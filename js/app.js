@@ -98,6 +98,20 @@ function buildPartsIndex(partsObj, parentRelPath = "", sectionTitle = "", parent
 }
 
 /**
+ * Rewrites all installation links within a container (navbar, footer, home page)
+ * to include the active version: #/<version>/installation
+ */
+function updateInstallationLinks(root = document) {
+  const targetHref = `#/${appState.activeVersionName}/installation`;
+  root
+    .querySelectorAll('a[data-nav="installation"], a[data-install-link], a[href="#/installation"]')
+    .forEach((link) => {
+      link.dataset.installLink = "true";
+      link.setAttribute("href", targetHref);
+    });
+}
+
+/**
  * Loads a version's Config.json, registers its TextMate grammar in Shiki, and builds navigation indexes.
  */
 async function loadActiveVersion(versionName) {
@@ -155,6 +169,8 @@ function updateChromeMetadata() {
     docsLink.href = `#/${appState.activeVersionName}/${appState.firstTutorialPath}`;
   }
 
+  updateInstallationLinks(document);
+
   // Populate version selector dropdown
   const menu = document.getElementById("versionDropdownMenu");
   const versions = appState.rootConfig?.versions || {};
@@ -179,7 +195,11 @@ function updateChromeMetadata() {
         const chosen = btn.dataset.selectVersion;
         if (chosen && chosen !== appState.activeVersionName) {
           await loadActiveVersion(chosen);
-          navigateTo(`#/${chosen}/${appState.firstTutorialPath}`);
+          if (appState.lastRoute?.view === "installation") {
+            navigateTo(`#/${chosen}/installation`);
+          } else {
+            navigateTo(`#/${chosen}/${appState.firstTutorialPath}`);
+          }
         }
       });
     });
@@ -365,6 +385,86 @@ async function renderDocsView(route) {
 }
 
 /**
+ * Renders the version-specific Installation page (#/<version>/installation)
+ * from the active version's `installation` Markdown file, falling back to the placeholder page.
+ */
+async function renderInstallationView(route) {
+  const standaloneEl = document.getElementById("standaloneContainer");
+  const docsEl = document.getElementById("docsContainer");
+  document.getElementById("mobileSidebarToggle")?.classList.add("d-none");
+
+  docsEl.classList.add("d-none");
+  standaloneEl.classList.remove("d-none");
+
+  if (route.version && route.version !== appState.activeVersionName) {
+    await loadActiveVersion(route.version);
+  }
+
+  const canonicalHash = `#/${appState.activeVersionName}/installation`;
+  if (window.location.hash !== canonicalHash) {
+    window.history.replaceState(null, "", canonicalHash);
+  }
+
+  const versionEntry = appState.rootConfig?.versions?.[appState.activeVersionName] || {
+    PATH: `V${appState.activeVersionName}`,
+  };
+  const installFile = appState.versionConfig?.installation || versionEntry.installation;
+
+  if (!installFile) {
+    standaloneEl.innerHTML = renderInstallationPage(appState);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    return;
+  }
+
+  const fullRepoPath = resolveRepoPath(versionEntry.PATH, installFile);
+
+  standaloneEl.innerHTML = `
+    <div class="vc-install-wrap">
+      <div class="py-5 text-center text-secondary">
+        <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+        Loading <code>${fullRepoPath}</code>...
+      </div>
+    </div>
+  `;
+
+  try {
+    const mdText = await fetchRepoText(fullRepoPath);
+    const rendered = await renderMarkdownDocument(mdText, {
+      versionName: appState.activeVersionName,
+      versionRepoPath: versionEntry.PATH,
+      currentDocRelPath: installFile,
+      roadmapFile: appState.rootConfig?.roadmap,
+    });
+
+    const statusText = versionEntry.status ? ` &bull; ${versionEntry.status}` : "";
+
+    standaloneEl.innerHTML = `
+      <div class="vc-install-wrap">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <span class="vc-version-pill">
+            <span class="vc-status-dot"></span>
+            <span>v${appState.activeVersionName}${statusText}</span>
+          </span>
+          <span class="small text-secondary font-monospace">${fullRepoPath}</span>
+        </div>
+        <article class="vc-article vc-markdown">${rendered}</article>
+      </div>
+    `;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } catch (err) {
+    standaloneEl.innerHTML = `
+      <div class="vc-install-wrap">
+        <div class="vc-callout vc-callout-warning">
+          <h2 class="h5 fw-bold mb-2">Installation Guide Not Available</h2>
+          <p class="mb-0">${err.message}</p>
+        </div>
+      </div>
+    `;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+}
+
+/**
  * Renders the Roadmap page (#/roadmap) from root Config.json's `roadmap` file.
  */
 async function renderRoadmapView() {
@@ -403,6 +503,7 @@ async function renderRoadmapView() {
         <article class="vc-article vc-markdown">${rendered}</article>
       </div>
     `;
+    window.scrollTo({ top: 0, behavior: "instant" });
   } catch (err) {
     standaloneEl.innerHTML = `
       <div class="vc-install-wrap">
@@ -412,6 +513,7 @@ async function renderRoadmapView() {
         </div>
       </div>
     `;
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 }
 
@@ -434,13 +536,10 @@ async function handleRouteChange(route) {
     mobileSidebarToggle?.classList.add("d-none");
     standaloneEl.classList.remove("d-none");
     standaloneEl.innerHTML = renderHomePage(appState);
+    updateInstallationLinks(standaloneEl);
     window.scrollTo({ top: 0, behavior: "instant" });
   } else if (route.view === "installation") {
-    docsEl.classList.add("d-none");
-    mobileSidebarToggle?.classList.add("d-none");
-    standaloneEl.classList.remove("d-none");
-    standaloneEl.innerHTML = renderInstallationPage(appState);
-    window.scrollTo({ top: 0, behavior: "instant" });
+    await renderInstallationView(route);
   } else if (route.view === "roadmap") {
     await renderRoadmapView();
   } else {
