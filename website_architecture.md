@@ -2,17 +2,18 @@
 
 ## 1. Executive Summary & Core Vision
 
-The **ValtCommand Documentation Website** is a zero-build, purely static Single-Page Application (SPA) modeled after the **Bootstrap 5.3** documentation user experience. It dynamically ingests versioned documentation, runnable code examples (`.vlt`, `.cpp`, `CMakeLists.txt`, `.sh`), expected output fixtures (`.expected`), and custom **TextMate** syntax grammars directly from a GitHub repository at runtime.
+The **ValtCommand Documentation Website** is a zero-build, purely static Single-Page Application (SPA) modeled after the **Bootstrap 5.3** documentation user experience. It dynamically ingests versioned documentation, version-specific installation guides (`installation.md`), runnable code examples (`.vlt`, `.cpp`, `CMakeLists.txt`, `.sh`), expected output fixtures (`.expected`), and custom **TextMate** syntax grammars directly from a GitHub repository at runtime.
 
 ### Key Architectural Pillars
 1. **Zero-Build Static Architecture:** Built exclusively with HTML5, CSS3, and standard ES6 Modules (`type="module"`), importing `marked` and `shiki` directly via ESM CDNs (`https://esm.sh/`). No Node.js, bundlers, or static site generators are required, allowing immediate deployment on **GitHub Pages**.
-2. **Single Source of Truth (`RAW_BASE_URL`):** Every network request—root configuration, version manifests, TextMate grammars, Markdown articles, code examples, and relative images—is dynamically resolved from a single constant in `js/config.js`.
+2. **Single Source of Truth (`RAW_BASE_URL`):** Every network request—root configuration, version manifests, versioned installation guides, TextMate grammars, Markdown articles, code examples, and relative images—is dynamically resolved from a single constant in `js/config.js`.
 3. **Brand-Authentic Visual Identity:** Styled strictly around the ValtCommand application icon palette:
    - **Deep Obsidian Terminal Background:** `#0E1117`
    - **Elevated Surface Cards & Sidebars:** `#161B22`
    - **Signature Lime-to-Cyan Gradient:** `linear-gradient(135deg, #9BE15D 0%, #4FD1C5 50%, #19C2D8 100%)`
    - **Brand Glow:** `0 0 24px rgba(155, 225, 93, 0.18), 0 0 48px rgba(25, 194, 216, 0.12)`
 4. **Dynamic Versioned Syntax Highlighting:** Reads the `textmate` pointer inside each version's `Config.json`, resolves relative paths (`../TextMates/V1.0.json`), registers the grammar into **Shiki** on the fly, and highlights both Markdown code fences and standalone `.vlt` source files.
+5. **Versioned Dynamic Installation Guides:** Reads the `"installation"` pointer inside each version's `Config.json` (e.g., `V1.0.0/Config.json` $\rightarrow$ `"installation": "installation.md"`, with fallback to the root `Config.json` entry), renders the Markdown dynamically with Shiki highlighting, canonicalizes routes to `#/<version>/installation`, and gracefully falls back to the static placeholder page if an older or upcoming version omits the field.
 
 ---
 
@@ -29,10 +30,10 @@ The **ValtCommand Documentation Website** is a zero-build, purely static Single-
     ├── github.js       # GitHub Raw fetcher, path normalizer (resolving "." and ".."), and in-memory response cache
     ├── highlighter.js  # Shiki initialization, custom ValtCommand themes, and dynamic TextMate grammar registration
     ├── markdown.js     # Marked renderer pipeline, heading slugification, async Shiki code highlighting, and link/image rewriting
-    ├── pages.js        # HTML template generators for the Home landing page and Installation placeholder page
-    ├── router.js       # Hash-based SPA router (#/, #/installation, #/roadmap, #/<version>/<path>)
+    ├── pages.js        # HTML template generators for the Home landing page and Installation fallback placeholder page
+    ├── router.js       # Hash-based SPA router (#/, #/installation, #/<version>/installation, #/roadmap, #/<version>/<path>)
     ├── ui.js           # Categorized recursive sidebar builder, IntersectionObserver TOC scroll-spy, and Ctrl+K search modal
-    └── app.js          # Application orchestrator connecting state, routing, rendering, theme switching, and DOM events
+    └── app.js          # Application orchestrator connecting state, routing, dynamic installation/docs/roadmap rendering, theme switching, and DOM events
 ```
 
 ---
@@ -52,7 +53,7 @@ The **ValtCommand Documentation Website** is a zero-build, purely static Single-
 * **Lines 22–88 (`<header class="vc-navbar">`):**
   * **Lines 25–43:** Renders the sticky brand logo (an inline `<svg>` featuring `<linearGradient id="vcNavGrad">` from `#9BE15D` to `#19C2D8`) and dynamic `#navProjectName`.
   * **Lines 46–57:** Mobile-only controls (`#mobileSearchBtn`, `#mobileSidebarToggle` wired to Bootstrap's `offcanvas` drawer, and `.navbar-toggler`).
-  * **Lines 61–74:** Primary navigation links (`Home`, `Docs`, `Installation`, `Roadmap`) annotated with `data-nav` attributes for active-state highlighting.
+  * **Lines 61–74:** Primary navigation links (`Home`, `Docs`, `Installation`, `Roadmap`) annotated with `data-nav` attributes for active-state highlighting. Both `Docs` and `Installation` links are dynamically rewritten by `app.js` to include the active version segment.
   * **Lines 77–96:** Right-hand utility bar containing the `#openSearchModalBtn` (`Ctrl K` trigger), `#versionDropdownBtn` + `#versionDropdownMenu`, and `#themeToggleBtn`.
 * **Lines 101–107 (`#globalAlertBanner` & `#standaloneContainer`):**
   * `#globalAlertBanner` displays configuration warnings if `RAW_BASE_URL` is unconfigured or unreachable.
@@ -126,7 +127,7 @@ export const RAW_BASE_URL = "https://raw.githubusercontent.com/[USERNAME]/[REPO]
 * **Lines 3–4:** Initializes `textCache` and `jsonCache` (`Map` instances) so navigating back and forth between pages is instantaneous without redundant HTTP requests.
 * **Lines 9–24 (`resolveRepoPath(...segments)`):**
   * Joins path segments and iterates through tokens using a stack: ignores empty segments and `.`, and pops the previous directory whenever `..` is encountered.
-  * *Why this matters:* `V1.0.0` combined with `../TextMates/V1.0.json` cleanly resolves to `TextMates/V1.0.json`, and relative Markdown links like `../examples/01-first-script.vlt` resolve accurately without browser `URL()` mangling.
+  * *Why this matters:* `V1.0.0` combined with `../TextMates/V1.0.json` cleanly resolves to `TextMates/V1.0.json`, `V1.0.0` combined with `installation.md` resolves to `V1.0.0/installation.md`, and relative Markdown links like `../examples/01-first-script.vlt` resolve accurately without browser `URL()` mangling.
 * **Lines 29–33 (`buildRawUrl(repoRelativePath)`):**
   * Strips trailing slashes from `RAW_BASE_URL` and appends the normalized repository path.
 * **Lines 38–44 (`isPlaceholderConfigured()`):**
@@ -179,15 +180,15 @@ export const RAW_BASE_URL = "https://raw.githubusercontent.com/[USERNAME]/[REPO]
 
 ---
 
-### 3.8 `js/pages.js` — Standalone Bootstrap Landing & Installation Views
+### 3.8 `js/pages.js` — Standalone Bootstrap Landing & Installation Fallback Views
 
 `js/pages.js` generates clean HTML templates for non-sidebar views.
 
 * **Lines 4–95 (`renderHomePage(state)`):**
   * Pulls `project`, `status` (e.g., `stable`), and `description` dynamically from `rootConfig` and `versionConfig`.
-  * Renders the centered `96×96` ValtCommand SVG icon inside `.vc-hero-logo-wrap` with brand glow, the version status pill, three CTA buttons (**Get Started / Read Docs** pointing to the first tutorial lesson, **Installation**, and **Roadmap**), and a responsive 2×2 Bootstrap card grid (`col-md-6`) generated automatically from `topSections` (`Tutorials`, `CLI Reference`, `Language References`, `Embedding Guide`).
+  * Renders the centered `96×96` ValtCommand SVG icon inside `.vc-hero-logo-wrap` with brand glow, the version status pill, three CTA buttons (**Get Started / Read Docs** pointing to the first tutorial lesson, **Installation**—automatically rewritten by `app.js` to `#/<version>/installation`—and **Roadmap**), and a responsive 2×2 Bootstrap card grid (`col-md-6`) generated automatically from `topSections` (`Tutorials`, `CLI Reference`, `Language References`, `Embedding Guide`).
 * **Lines 100–149 (`renderInstallationPage(state)`):**
-  * Renders a centered single-column Bootstrap layout (`vc-install-wrap`, `max-width: 860px`) displaying the active version badge, a lime-accented `.vc-callout` placeholder card, and quick-jump buttons to `Tutorials` and `CLI Reference`.
+  * Acts as a **fallback placeholder view** rendered automatically when a version's `Config.json` (and root `Config.json`) does not define an `"installation"` Markdown file. Displays the active version badge, a lime-accented `.vc-callout` notice, and quick-jump buttons to `Tutorials` and `CLI Reference`.
 
 ---
 
@@ -195,14 +196,15 @@ export const RAW_BASE_URL = "https://raw.githubusercontent.com/[USERNAME]/[REPO]
 
 `js/router.js` manages client-side navigation using `window.location.hash` so refreshing or sharing deep links works natively on GitHub Pages without server-side rewrite rules.
 
-* **Lines 9–37 (`parseHashRoute(defaultVersion)`):**
-  * `#/` or empty hash $\rightarrow$ `{ view: "home" }`
-  * `#/installation` $\rightarrow$ `{ view: "installation" }`
-  * `#/roadmap` $\rightarrow$ `{ view: "roadmap" }`
+* **Lines 10–44 (`parseHashRoute(defaultVersion)`):**
+  * `#/` or empty hash $\rightarrow$ `{ view: "home", version: defaultVersion, docPath: "" }`
+  * `#/installation` $\rightarrow$ `{ view: "installation", version: defaultVersion, docPath: "" }`
+  * `#/<version>/installation` $\rightarrow$ `{ view: "installation", version, docPath: "" }` (matches two-segment routes where the second segment is `installation`)
+  * `#/roadmap` $\rightarrow$ `{ view: "roadmap", version: defaultVersion, docPath: "" }`
   * `#/<version>/<docPath>` $\rightarrow$ `{ view: "docs", version, docPath }` (URL-decoding segments cleanly).
-* **Lines 42–49 (`navigateTo(hashPath)`):**
+* **Lines 49–56 (`navigateTo(hashPath)`):**
   * Updates `window.location.hash` or manually dispatches a `HashChangeEvent` if the user clicks a link to the already-active route.
-* **Lines 54–62 (`initRouter`):**
+* **Lines 61–69 (`initRouter`):**
   * Binds the `hashchange` listener and immediately evaluates the initial URL on page load.
 
 ---
@@ -233,24 +235,34 @@ export const RAW_BASE_URL = "https://raw.githubusercontent.com/[USERNAME]/[REPO]
   * Centralized state object holding `rootConfig`, `activeVersionName`, `versionConfig`, `treeNodes`, `flatFiles`, `topSections`, `firstTutorialPath`, and `lastRoute`.
 * **Lines 32–93 (`buildPartsIndex`):**
   * Recursively traverses `versionConfig.parts`, sorts entries ascending by `num`, resolves repository-relative paths, identifies each folder's `num: 0` landing page, and populates `appState.flatFiles` for sequential pagination, search, and `.expected` pairing.
-* **Lines 98–143 (`loadActiveVersion`):**
+* **Lines 99–107 (`updateInstallationLinks(root = document)`):**
+  * Queries all installation links (`a[data-nav="installation"]`, `a[data-install-link]`, `a[href="#/installation"]`) within the given DOM root and rewrites their `href` to `#/<activeVersionName>/installation`, tagging them with `data-install-link="true"` so subsequent version switches keep them updated across the navbar, footer, and home page.
+* **Lines 112–157 (`loadActiveVersion`):**
   * Fetches the target version's `Config.json`, registers its TextMate grammar in Shiki via `registerVersionTextMate()`, rebuilds the navigation tree, and identifies the first tutorial lesson (`num === 1` inside `Tutorials`) for the Home CTA button.
-* **Lines 145–186 (`updateChromeMetadata`):**
-  * Updates navbar project title, version badge, footer version text, `Docs` navbar link, and populates the version switcher dropdown.
-* **Lines 191–206 (`findMatchingExpectedFile`):**
+* **Lines 159–206 (`updateChromeMetadata`):**
+  * Updates navbar project title, version badge, footer version text, `Docs` navbar link, calls `updateInstallationLinks(document)`, and populates the version switcher dropdown.
+  * When the user switches versions while on the `installation` view, navigates directly to `#/<chosen>/installation` instead of redirecting to docs.
+* **Lines 211–226 (`findMatchingExpectedFile`):**
   * When a `.vlt` file is opened, searches `appState.flatFiles` for a matching `<basename>.expected` file (preferring matches within the same top-level section, such as `Tutorials/examples` or `Language-references/exceptions`).
-* **Lines 211–346 (`renderDocsView`):**
+* **Lines 231–366 (`renderDocsView`):**
   * Fetches the requested file from GitHub Raw, renders `.md` files through `renderMarkdownDocument()` (extracting the first `H1` to pair it with the `grade` badge and `description` lead paragraph), or highlights non-Markdown source files (`.vlt`, `.cpp`, `CMakeLists.txt`, `.sh`, `.expected`) directly via Shiki.
   * If a `.vlt` file has a paired `.expected` file, fetches and renders it below the code inside `.vc-expected-panel`.
   * Appends **Previous / Next** pagination cards based on the file's index in `appState.flatFiles` and initializes the right-hand TOC.
-* **Lines 351–395 (`renderRoadmapView`):**
-  * Fetches `Roadmap.md` (from `rootConfig.roadmap`) and renders it inside `#standaloneContainer`.
-* **Lines 426–474 (`setupContentInteractions`):**
+* **Lines 372–441 (`renderInstallationView(route)`):**
+  * Loads `route.version` if it differs from `appState.activeVersionName`.
+  * Canonicalizes the browser URL via `window.history.replaceState(null, "", canonicalHash)` so `#/installation` automatically reflects `#/<activeVersionName>/installation` without breaking browser history.
+  * Resolves the installation file path from `appState.versionConfig?.installation || versionEntry.installation`. If undefined, falls back to `renderInstallationPage(appState)`.
+  * Fetches `<versionEntry.PATH>/<installFile>` (e.g., `V1.0.0/installation.md`), renders it with `renderMarkdownDocument()`, displays the version status pill alongside the monospace repository path, and resets scroll to top.
+* **Lines 446–492 (`renderRoadmapView`):**
+  * Fetches `Roadmap.md` (from `rootConfig.roadmap`), renders it inside `#standaloneContainer`, and resets scroll to top (`window.scrollTo({ top: 0, behavior: "instant" })`).
+* **Lines 500–524 (`handleRouteChange(route)`):**
+  * Dispatches to `renderHomePage` (calling `updateInstallationLinks(standaloneEl)` right after injection), `renderInstallationView(route)`, `renderRoadmapView()`, or `renderDocsView(route)`.
+* **Lines 529–577 (`setupContentInteractions`):**
   * Uses event delegation on `document` to handle:
     1. One-click clipboard copying (`[data-copy-code]`) with `Copied!` visual feedback.
     2. Smooth scrolling for same-page anchors (`a[data-vc-anchor]`).
     3. Seamless SPA routing for relative internal links (`a[data-vc-internal]`).
     4. Auto-closing the mobile offcanvas sidebar after clicking a navigation item.
-* **Lines 479–505 (`setupThemeToggle`) & Lines 510–544 (`bootstrapApp`):**
+* **Lines 582–608 (`setupThemeToggle`) & Lines 613–647 (`bootstrapApp`):**
   * Persists theme preference (`dark` / `light`) in `localStorage` under `"vc-theme"` and re-renders the current view on toggle so Shiki switches syntax themes dynamically.
   * `bootstrapApp()` initializes UI listeners, validates `RAW_BASE_URL`, fetches `Config.json`, loads the `latest` version, and starts `initRouter()`.
