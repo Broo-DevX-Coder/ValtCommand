@@ -195,7 +195,7 @@ If you installed to a custom location, such as a home directory or an extracted 
 cmake -S . -B build -DCMAKE_PREFIX_PATH="$HOME/valtcommand"
 ```
 
-For running code from a string, registering native functions, the debugger and the full runtime API, see the [Embedding Guide](Embedding-Guide/). It includes a dedicated installation page for embedding on Linux, macOS and Windows.
+For running code from a string, registering native functions, the debugger and the full runtime API, see the [Embedding Guide](Embedding-Guide//README.md). It includes a dedicated installation page for embedding on Linux, macOS and Windows.
 
 ## Check the installation
 
